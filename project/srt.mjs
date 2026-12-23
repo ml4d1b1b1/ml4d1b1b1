@@ -1,0 +1,3 @@
+import fs from 'fs';import{captions,VO}from'./src/script.js';const f=t=>{const m=Math.round(t*1000);const p=(n,l=2)=>String(n).padStart(l,'0');return`${p(Math.floor(m/36e5))}:${p(Math.floor(m/6e4)%60)}:${p(Math.floor(m/1e3)%60)},${p(m%1000,3)}`};
+fs.writeFileSync('../isporuka/titlovi_PRIVREMENI_sr.srt',captions().map((c,i)=>`${i+1}\n${f(c.a)} --> ${f(c.b)}\n${c.text.replace(/[*_]/g,'')}\n`).join('\n'));
+const t=VO.map(v=>v.chunks.join(' ').replace(/[*_]/g,''));console.log(t.join('\n'),'\nriječi:',t.join(' ').split(/\s+/).length,'slogova:',VO.map(v=>v.s.reduce((a,b)=>a+b)/(v.b-v.a)).map(x=>x.toFixed(1)).join(' '));
