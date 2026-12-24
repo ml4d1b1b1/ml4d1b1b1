@@ -1,8 +1,8 @@
 #!/bin/bash
 # spaja segmente + zvuk → ../isporuka_ibuypower
 cd "$(dirname "$0")"; O=../isporuka_ibuypower; mkdir -p $O/audio; set -e
-# glasnoća za objavu bez naratora: +5,5 dB uz limiter (stemovi ostaju netaknuti)
-ffmpeg -y -loglevel error -i audio/miks.wav -af 'volume=5.5dB,aresample=192000,alimiter=limit=0.80:attack=4:release=90:level=disabled,aresample=48000' -c:a pcm_s24le frames/miks_final.wav
+# glasnoća za objavu bez naratora: +5 dB uz limiter (stemovi ostaju netaknuti)
+ffmpeg -y -loglevel error -i audio/miks.wav -af 'volume=5dB,aresample=192000,alimiter=limit=0.80:attack=4:release=90:level=disabled,aresample=48000' -c:a pcm_s24le frames/miks_final.wav
 C="-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -pix_fmt yuv420p -r 60"
 I="-y -loglevel error -f concat -i frames/a.txt"
 ffmpeg $I -i frames/miks_final.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 18 -maxrate 24M -bufsize 48M -profile:v high $C -c:a aac -b:a 320k -ar 48000 -t 58 -movflags +faststart $O/01_FINAL_bez_naratora.mp4 &

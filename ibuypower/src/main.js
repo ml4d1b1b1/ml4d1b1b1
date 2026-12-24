@@ -42,7 +42,7 @@ function heroes(t){M.heroes.forEach((o,j)=>{const on=j?t>51.8:t<5.2;for(const m 
   for(const m of[o.d4,o.d16,o.dc]){m.u.em.value=(.62+.75*Math.exp(-Math.max(0,t-2.2)*4)*(j?0:t>2.2))*app;m.u.dim.value=app;m.u.sweep.value=!j?lerp(-9,12,P(t,.35,1.7)):lerp(-9,12,P(t,55.2,56.8));if(m.u.sweep.value>=12||m.u.sweep.value<=-9)m.u.sweep.value=-1e3;m.visible=app>.01;}
   o.pr.forEach((m,i)=>{const a=j?1:1;m.position.copy(m.b);m.u.edK.value=red*1.3;m.u.emT.value=.62;m.position.y+=sp*3.5;if(red&&!j){const q=t-2.2-i*.04;m.position.z+=.5*Math.exp(-Math.max(0,q)*6)*Math.sin(Math.max(0,q)*26);}});
   for(const m of[o.p4,o.p16]){m.u.dim.value=app;m.visible=app>.01;}
-  if(j){const q=io3(P(t,56.95,57.85));for(const m of o.pr){m.position.copy(m.b);m.position.y+=(1-q)*13;m.visible=q>.001;}}});}
+  if(j){const q=io3(P(t,57.15,57.9));for(const m of o.pr){m.position.copy(m.b);m.position.y+=(1-q)*13;m.visible=q>.001;}}});}
 function stage(t){const on=t>2.6&&t<9.9;M.stage.visible=on;M.crowd.visible=on;for(const m of[...M.louv,...M.cards])m.visible=on;for(const b of M.sbeams)b.visible=false;if(!on)return;const lt=smooth(P(t,3.4,4.6));
  M.louv.forEach((m,i)=>{const k=io3(P(t,8.35+Math.abs(i-2.5)*.03,8.95+Math.abs(i-2.5)*.03));m.rotation.y=k*Math.PI*.5*(i<3?-1:1);m.position.x=(i-2.5)*3.6+(i<3?-1:1)*k*1.6;m.u.emT.value=lt*.6;});
  M.cards.forEach((m,i)=>{const a=4.35+[3,1,0,2,4][i]*.17,k=back(P(t,a,a+.6)),e=inn(P(t,8.15+rnd(i)*.08,8.75));const[X0,Y,Zz]=m.slot;const sx=X0===0?0:Math.sign(X0);m.position.set(X0+sx*e*9,lerp(-4,Y,k)+(X0===0?-e*9:e*3)+Math.sin(t*1.3+i)*.06,Zz);m.rotation.y=(1-Math.min(1,k))*2.4-X0*.035+Math.sin(t*.8+i*1.7)*.05;m.visible=k>.01;const s=P(t,5.3,7.6);m.u.sweep.value=s>0&&s<1?lerp(-12,16,s):-1e3;});
@@ -70,9 +70,9 @@ function swarmF(t){const S=M.swarm;S.reset();
  else if(t>53.0&&t<55.4){for(let i=0;i<900;i++){const d=53.0+rnd(i+.31)*.55,k=io3(P(t,d,d+1.15));const a=rnd(i+.11)*6.283,r=2+rnd(i+.5)*5;const p0=[Math.cos(a)*r,5.5+Math.sin(a)*r*.7,-398-rnd(i+.7)*10],v=M.PH[i],q=[v[0],3.7+v[1],Z.h2+v[2]*.6],p=mix3(p0,q,k);const s=(.14+.12*rnd(i+.9))*smooth(P(t,53.0+rnd(i)*.3,53.5+rnd(i)*.3))*(1-smooth(P(t,54.7,55.1)));if(s<.004)continue;S.put(p,[s,s,s*(1+Math.sin(k*Math.PI)*4)],v[0]<-1.6?c.or:v[0]<-.3?c.tx:c.te,[1.8,.5]);}}
  S.visible=S.n>0;if(S.visible)S.done();}
 function verdict(t){const on=t>33&&t<46.6;const vk=smooth(P(t,33.85,34.2));vis(M.valve,on&&vk>.01);if(M.valve.visible){M.valve.u.dim.value=vk;const lo=smooth(P(t,38.2,39));M.valve.u.em.value=lerp(.42+1.0*Math.exp(-Math.max(0,t-34.0)*3.4),.05,lo);M.valve.position.y=11.4+lo*9;M.valve.u.dim.value=vk*(1-lo);const s=P(t,34.6,36.2);M.valve.u.sweep.value=s>0&&s<1?lerp(-6,18,s):-1e3;}
- const G4=[[-1.5,7.95],[1.5,7.95],[-1.5,2.85],[1.5,2.85]],IX={1:0,2:1,4:2,5:3},NM=['DaZeD','swag','AZK','steel'];
+ const G4=[[-1.4,8.2],[1.4,8.2],[-1.4,3.48],[1.4,3.48]],IX={1:0,2:1,4:2,5:3},NM=['DaZeD','swag','AZK','steel'];
  M.slabs.forEach((m,i)=>{const a=36.35+i*.13,k=back(P(t,a,a+.5));m.visible=on&&k>.01;if(!m.visible)return;const j=IX[i],base=[(i-3)*1.56,lerp(-3,3.4,k),Z.va+4];if(j===undefined){const e=smooth(P(t,38.35,39.1));m.position.set(base[0]*(1+e*.35),base[1],base[2]-e*3);m.u.dim.value=1-.86*e;m.rotation.y=0;m.scale.setScalar(.84);if(t>40.5)m.visible=t<41;m.u.dim.value*=1-P(t,40,41);return;}
-  const d=38.4+j*.13,e=io3(P(t,d,d+.75));m.position.set(...mix3(base,[G4[j][0],G4[j][1],-283.5],e));m.position.y+=Math.sin(t*1.2+j)*.04;m.scale.setScalar(lerp(.84,1.6,e));m.rotation.y=e*Math.PI*2+Math.sin(t*.8+j)*.04;m.u.map.value=e>.25?M.TX[NM[j]+'X']:TX0;m.u.emT.value=lerp(.6,.72,e);m.u.edK.value=.6+1.2*Math.exp(-Math.max(0,t-d-.6)*4)*(t>d+.6);m.u.dim.value=1-.45*smooth(P(t,41.5,42.2));});
+  const d=38.4+j*.13,e=io3(P(t,d,d+.75));m.position.set(...mix3(base,[G4[j][0],G4[j][1],-283.5],e));m.position.y+=Math.sin(t*1.2+j)*.04;m.scale.setScalar(lerp(.84,1.48,e));m.rotation.y=e*Math.PI*2+Math.sin(t*.8+j)*.04;m.u.map.value=e>.25?M.TX[NM[j]+'X']:TX0;m.u.emT.value=lerp(.6,.72,e);m.u.edK.value=.6+1.2*Math.exp(-Math.max(0,t-d-.6)*4)*(t>d+.6);m.u.dim.value=1-.45*smooth(P(t,41.5,42.2));});
  // trag predmeta: stilizovani predmeti prolaze ispod Valveovog imena
  if(t>34.2&&t<37){M.toks.forEach((m,i)=>{const u=(t-34.35-i*.17)/1.55;m.visible=u>0&&u<1;if(!m.visible)return;const e=smooth(u),X0=lerp(-8.5,8.5,e);m.position.set(X0,4.6+Math.sin(e*Math.PI)*1.9,Z.va+5);m.rotation.set(0,-X0*.05,0);m.scale.setScalar(1.25*Math.min(1,Math.sin(u*Math.PI)*3));const h=Math.exp(-X0*X0*.18);m.u.edK.value=.6+2*h;m.u.emT.value=.6+.7*h;});}else if(t>33.9)M.toks.forEach(m=>m.visible=false);else M.toks.forEach(m=>m.u.emT.value=.8);
  const s=M.skad,k=out(P(t,41.45,42.15));s.visible=on&&k>.002;if(s.visible){s.position.set(7.9,lerp(13,6.3,k)+Math.sin(t*1.1)*.06,-284);s.rotation.y=(1-k)*2.2-.03+Math.sin(t*.7)*.05;s.u.edK.value=.8+.5*Math.exp(-Math.max(0,t-44.3)*2.5)*(t>44.3);}
@@ -92,7 +92,7 @@ function shade(top,bot){let l=x.createLinearGradient(0,0,0,700);l.addColorStop(0
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
 function counter(str,y,s,t,a,b,col=C.tx){const k=out(P(t,a,a+.4)),e=inn(P(t,b,b+.3));if(k<=0||e>=1)return;x.save();x.font=FT(700,s,SG);x.textAlign='center';x.textBaseline='alphabetic';const dw=x.measureText('0').width*1.02,ws=[...str].map(q=>/\d/.test(q)?dw:x.measureText(q).width),tot=ws.reduce((p,q)=>p+q,0);const sc=Math.min(1,900/tot);x.translate(540,y+(1-k)*60-e*60);x.scale(sc,sc);x.globalAlpha=k*(1-e);x.shadowColor='rgba(11,16,20,.8)';x.shadowBlur=30;x.fillStyle=col;let q=-tot/2;[...str].forEach((d,i)=>{x.fillText(d,q+ws[i]/2,0);q+=ws[i];});x.restore();}
 const logo=new Image();logo.src='assets/logo.png';await logo.decode();
-const wm=()=>{const l=x.createRadialGradient(104,197,20,104,197,125);l.addColorStop(0,'rgba(11,16,20,.82)');l.addColorStop(.6,'rgba(11,16,20,.6)');l.addColorStop(1,'rgba(11,16,20,0)');x.fillStyle=l;x.fillRect(0,60,240,280);x.globalAlpha=.92;x.drawImage(logo,227,127,570,771,56,132,96,130);x.globalAlpha=1;};
+const wm=(t=0)=>{x.globalAlpha=1-.9*win(t,31.0,34.95,.3);const l=x.createRadialGradient(104,197,20,104,197,125);l.addColorStop(0,'rgba(11,16,20,.82)');l.addColorStop(.6,'rgba(11,16,20,.6)');l.addColorStop(1,'rgba(11,16,20,0)');x.fillStyle=l;x.fillRect(0,60,240,280);x.globalAlpha=.92;x.drawImage(logo,227,127,570,771,56,132,96,130);x.globalAlpha=1;};
 function overlay(t){
  shade(Math.max(win(t,3.9,8.6)*.85,win(t,9.6,15.3)*.9,win(t,17.0,25.6)*.95,win(t,26.2,32.8)*.9,win(t,34.2,45.6)*.95,win(t,46.2,53.3)*.9,win(t,53.7,57.6)*.95),.8*Math.max(win(t,2.1,3.3,.2),win(t,43.0,45.5),win(t,55,57.6)));
  // 1 · hook
@@ -113,15 +113,15 @@ function overlay(t){
  // 6 · Valve
  line('26. JANUAR *2015.*',{y:326,s:92,t,a:34.35,b:38.1});tag('ZABRANA ZA 7 OSOBA',448,72,t,36.9,38.1,C.rd,C.tx);
  line('~4~ IGRAČA',{y:350,s:128,t,a:38.7,b:41.35});line('iBUYPOWER-a',{y:440,s:76,t,a:39.3,b:41.35,c:C.mu});
- line('_SKADOODLE_',{y:350,s:112,t,a:41.9,b:45.35});line('NIJE SANKCIONISAN',{y:440,s:74,t,a:42.4,b:45.35});line('NIJE UZEO DOBITAK',{y:1500,s:64,t,a:44.25,b:45.35});
+ line('_SKADOODLE_',{y:350,s:112,t,a:41.9,b:45.0});line('NIJE SANKCIONISAN',{y:440,s:74,t,a:42.4,b:45.0});line('NIJE UZEO DOBITAK',{y:1500,s:64,t,a:44.25,b:45.0});
  // 7 · šta je bilo poslije
  line('2016.',{y:320,s:64,t,a:46.4,b:47.85,c:C.mu,ls:4});tag('ZABRANE SU TRAJNE',432,80,t,46.6,47.85,C.or);
  line('2017.',{y:320,s:64,t,a:48.1,b:49.85,c:C.mu,ls:4});line('_ESL_ UKIDA',{y:412,s:88,t,a:48.3,b:49.85});line('SVOJE ZABRANE',{y:504,s:78,t,a:48.6,b:49.85});
  line('2025.',{y:320,s:64,t,a:50.1,b:52.95,c:C.mu,ls:4});line('VALVEOVE ZABRANE',{y:410,s:78,t,a:50.25,b:52.95});line('ISTIČU ZA _DVOJICU_',{y:500,s:78,t,a:50.6,b:52.95});
  // 8 · pitanje i petlja
- line('DA LI JE',{y:312,s:62,t,a:54.0,b:57.2});line('*DOŽIVOTNA ZABRANA*',{y:412,s:86,t,a:54.3,b:57.25});line('BILA PRAVEDNA?',{y:506,s:86,t,a:55.4,b:57.3});
- line('THE GAMING FILES',{y:1484,s:46,t,a:55.6,b:57.3,ls:6});line('CHILIFY.GG',{y:1540,s:38,t,a:55.8,b:57.3,c:C.mu,ls:4});
- wm();}
+ line('DA LI JE',{y:312,s:62,t,a:54.0,b:56.95});line('*DOŽIVOTNA ZABRANA*',{y:412,s:86,t,a:54.3,b:56.95});line('BILA PRAVEDNA?',{y:506,s:86,t,a:55.4,b:56.95});
+ line('THE GAMING FILES',{y:1484,s:46,t,a:55.6,b:56.95,ls:6});line('CHILIFY.GG',{y:1540,s:38,t,a:55.8,b:56.95,c:C.mu,ls:4});
+ wm(t);}
 /* ================= KADAR ================= */
 function frame3(t){G.time.value=t;const now=camAt(t),prev=camAt(t-1/60);if(t<1/60||t>DUR-1/120)Object.assign(prev,now);
  heroes(t);stage(t);arena(t);evidence(t);skins(t);swarmF(t);verdict(t);timeline(t);lamps(t);
@@ -133,7 +133,7 @@ function frame3(t){G.time.value=t;const now=camAt(t),prev=camAt(t-1/60);if(t<1/6
  const F=[[0,20,.0],[2.6,20,0],[4.6,30,.0],[5.4,28,.35],[7.6,24,.35],[8.4,24,0],[17.2,20,0],[18.2,17.5,.5],[21,17,.5],[21.8,17,.2],[23,17.5,.5],[25.2,15,.5],[25.8,20,0],[27.2,20,.5],[32,18,.4],[32.8,20,0],[38.6,22,0],[39.6,18.5,.4],[45,17,.45],[45.6,20,0],[58,20,0]];let i=0;while(i<F.length-2&&t>=F[i+1][0])i++;const q=smooth(P(t,F[i][0],F[i+1][0]));fx.foc.value=lerp(F[i][1],F[i+1][1],q);fx.dof.value=lerp(F[i][2],F[i+1][2],q);
  cam.position.set(...now.p);cam.fov=now.fov;cam.up.set(0,1,0);cam.lookAt(...now.l);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
  const hit=(T0,a,p,col)=>{const q=t-T0;if(q<0||q>1.1)return;fx.ca.value+=.011*a*Math.exp(-q*6);fx.flash.value+=.20*a*Math.exp(-q*9);fx.flashC.value.set(...col);const s=project(p);fx.shk.value.set(s[0]/W,1-s[1]/H,.04+q*1.25,a*Math.exp(-q*3.2));};
- hit(2.2,.7,[0,5,0],[1,.16,.12]);hit(31.38,.9,[0,8.4,Z.sk],[1,.5,.16]);hit(34.02,1,[0,12.5,Z.va-6],[.8,.9,1]);hit(38.55,.35,[0,6,-284],[1,.16,.12]);
+ hit(2.2,.7,[0,5,0],[1,.16,.12]);hit(31.38,.6,[0,8.4,Z.sk],[1,.5,.16]);hit(34.02,.55,[0,12.5,Z.va-6],[.8,.9,1]);hit(38.55,.35,[0,6,-284],[1,.16,.12]);
  const d=[now.l[0]-now.p[0],0,now.l[2]-now.p[2]],l=Math.hypot(...d);const sc=[now.p[0]+d[0]/l*19,6,now.p[2]+d[2]/l*19];
  draw({now,prev,sh:[sc,24],aoR:1.1,th:1.0});}
 window.renderFrame=(t,o={})=>{t=clamp(t,0,DUR-1e-6);frame3(t);g.drawImage(gl,0,0);if(o.no2d)return;x=g;x.globalAlpha=1;overlay(t);};
