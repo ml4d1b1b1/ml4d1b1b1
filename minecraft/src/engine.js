@@ -101,7 +101,7 @@ const skyM=new T.Mesh(new T.SphereGeometry(400,32,20),new T.ShaderMaterial({side
  fragmentShader:`precision highp float;varying vec3 d;uniform vec3 top,hor,sun,sunC;uniform float stars,neb,time;float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
  float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
  void main(){vec3 n=normalize(d);float y=n.y;vec3 c=mix(hor,top,smoothstep(-.05,.55,y));float s=max(dot(n,sun),0.);c+=sunC*(pow(s,700.)*14.+pow(s,24.)*.35+pow(s,5.)*.10);
- if(neb>0.){float q=ns(n*2.3+4.)*.6+ns(n*5.1)*.3+ns(n*11.)*.1;c+=neb*(vec3(.03,.16,.14)*smoothstep(.45,.85,q)+vec3(.20,.075,.015)*smoothstep(.5,.9,ns(n*2.7+19.)*.7+ns(n*6.+3.)*.3));}
+ if(neb>0.){float q=ns(n*2.3+4.)*.6+ns(n*5.1)*.3+ns(n*11.)*.1;c+=neb*(vec3(.03,.16,.14)*smoothstep(.45,.85,q)+vec3(.075,.03,.008)*smoothstep(.5,.9,ns(n*2.7+19.)*.7+ns(n*6.+3.)*.3));}
  if(stars>0.){vec3 p=n*95.;vec3 i=floor(p);float r=h(i);vec3 o=vec3(h(i+3.),h(i+7.),h(i+13.))*.6+.2;float ds=length(fract(p)-o);c+=stars*step(.955,r)*smoothstep(.13,.02,ds)*(1.+3.*fract(r*77.))*vec3(.85,.95,1.);}
  gl_FragColor=vec4(c,1.);}`}));skyM.frustumCulled=false;skyM.renderOrder=-10;scene.add(skyM);
 const skyR=skyM.clone();room.add(skyR);
@@ -172,7 +172,7 @@ export function draw(o){
   const pr=cMat(o.prev.p,o.prev.l,o.prev.fov,o.prev.roll||0),vp=cMat(o.now.p,o.now.l,o.now.fov,o.now.roll||0);
   fx.pVP.value.copy(pr);fx.iVP.value.copy(vp).invert();
   let out=rtA;
-  if(o.world){G.shOn.value=o.sh===false?0:1;if(o.sh!==false){shadowFor(...o.sh);shadowPass(scene);}renderer.setRenderTarget(rtA);renderer.setClearColor(0,1);renderer.clear();renderer.render(scene,cam);}
+  if(o.world){G.shOn.value=o.sh===false?0:1;if(o.sh!==false){shadowFor(...o.sh);shadowPass(scene);}renderer.setRenderTarget(rtA);renderer.setClearColor(0,1);renderer.clear();if(o.wNear){cam.near=o.wNear;cam.updateProjectionMatrix();}renderer.render(scene,cam);if(o.wNear){cam.near=.3;cam.updateProjectionMatrix();}}
   if(o.room){const k=o.roomLight();if(o.roomSh){G.shOn.value=1;shadowFor(...o.roomSh);shadowPass(room);}portal.tex.value=rtA.texture;renderer.setRenderTarget(rtB);renderer.clear();renderer.render(room,cam);out=rtB;}
   const c=out.texture,d=out.depthTexture;
   if(!quality.lo){mAO.uniforms.d.value=d;mAO.uniforms.tanf.value=Math.tan(cam.fov*Math.PI/360)*2;mAO.uniforms.rad.value=o.aoR||1.2;run(mAO,rtAO);mAOb.uniforms.a.value=rtAO.texture;mAOb.uniforms.d.value=d;run(mAOb,rtAO2);}else{renderer.setRenderTarget(rtAO2);renderer.setClearColor(0xffffff,1);renderer.clear();renderer.setClearColor(0,1);}

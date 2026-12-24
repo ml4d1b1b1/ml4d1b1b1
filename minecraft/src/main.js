@@ -12,7 +12,7 @@ const K=[ // t, položaj, pogled, fov, nagib
  [0,h(...C0),h(...L0),50,0],[1.1,h(1.2,3.4,14.6),h(0,.2,0),50,0],[2.0,h(-5,4,30),h(0,.5,0),52,-.03],[3.0,h(-14,-3,50),h(0,1,0),54,-.05],[4.25,h(-6,-3,78),h(.1,2,0),50,0],[5.2,h(2,-1,73),h(.1,1.7,0),50,.01],[5.85,h(3.2,1,20),h(1,-1,-14),56,.05],[6.5,[12,16,73],[0,13,48],56,.03],
  [7.5,[19,15,62],[1,14.2,49],50,0],[9.4,[12,15.5,69],[.4,15,48],48,0],[11.2,[-5,17,71],[0,15.6,47],48,0],[12.6,[-6,19,74],[0,19.6,47],48,-.01],[13.7,[-2.5,18.6,69],[0,18.4,46],49,0],[14.8,[.2,15.2,52],[0,13.9,40],54,0],[15.3,[0,14,46],[0,12.6,20],58,0],
  [16.1,[2,14.5,40],[-6,8,14],60,.03],[17.2,[-5,8.2,35],[-13,6.8,20],58,.05],[17.8,[2.6,8.9,28],[-1.6,7.2,10.5],56,.02],[18.4,[8.6,9.2,21.5],[1.4,7.6,8],54,.01],[19.2,[11,9.6,20],[1,8.5,2],52,0],[20.2,[17,15,29],[0,11,-4],54,-.02],[21.6,[15,22,44],[0,14.5,-7],54,-.02],
- [23.2,[6,18,70],[0,15.5,0],52,0],[25.4,[-7,20,73],[0,14.5,0],52,0],[27.2,[-15,31,69],[0,10,-2],54,.02],[29.4,[-6,46,70],[0,6,-4],54,0],[31.4,[4,66,86],[0,4,-3],52,0],[32.8,[18,42,122],[0,16,0],50,0],[34.3,[-6,26,130],[0,17,0],50,0],[35.3,[-12,17,98],[0,15,0],52,0],[36.2,[-9,17,62],[0,15.2,0],52,.0],
+ [23.2,[6,18,70],[0,15.5,0],52,0],[25.4,[-7,20,73],[0,14.5,0],52,0],[27.2,[-15,31,71],[0,15.5,-2],54,.02],[29.4,[-6,45,73],[0,13.5,-4],54,0],[31.2,[3,60,84],[0,11,-3],53,0],[32.8,[18,42,122],[0,16,0],50,0],[34.3,[-6,26,130],[0,17,0],50,0],[35.3,[-12,17,98],[0,15,0],52,0],[36.2,[-9,17,62],[0,15.2,0],52,.0],
  [38.0,[4,18,58],[0,15.2,0],52,0],[39.8,[9,17,57],[0,15.4,0],52,0],[40.6,[5,15,62],[0,17,0],54,0],[41.4,[-1,13,72],[0,18.4,0],52,0],[43.6,[-8,10,68],[.4,18,0],52,0],[46.5,[-4,9,71],[0,17.4,0],52,0],[47.2,[-1,17,44],[0,17,0],54,0],[47.85,[1,25,12],[0,17,-22],62,.05],
  [48.6,[22,31,10],[1,10.5,6],60,.05],[49.5,[24,20,36],[0,10.5,10],54,.02],[51.2,[18,23,55],[0,15,5],54,0],[52.8,[2,25,65],[0,16,4],54,0],[54.2,e8(-3,12,56),e8(0,-4,0),54,0],[55.3,e8(-1.5,6.5,28),e8(0,-.4,0),52,0],[56.3,e8(-.2,4.5,18.9),e8(0,.3,0),50,0],[57,e8(...C0),e8(...L0),50,0]];
 // kubni Hermite kroz ključeve; na šavu petlje brzina je ista s obje strane
@@ -142,20 +142,20 @@ function counter(str,y,s,t,a,b,c=C.tx){const k=out(P(t,a,a+.45)),e=inn(P(t,b,b+.
 const logo=new Image();logo.src='assets/logo.png';await logo.decode();
 function overlay(t){
   const inA=(a,b,d=.35)=>smooth(P(t,a,a+d))*(1-smooth(P(t,b-d,b)));
-  const sh=Math.max(inA(.1,6)*.8,inA(6.2,15.3)*.8,inA(17,20.9)*.35,inA(20.9,32)*.55,inA(35.8,40.4)*.8,inA(40.4,47.4)*.35,inA(48.2,53.6)*.55,inA(53.4,57)*.7);shade(sh,.55*Math.max(inA(3,6),inA(40.6,47.3),inA(53.5,57)));
+  const sh=Math.max(inA(.1,6)*.8,inA(6.2,15.3)*.8,inA(17,20.9)*.55,inA(20.7,32)*.88,inA(35.8,40.4)*.8,inA(40.4,47.4)*.35,inA(48.2,53.6)*.9,inA(53.4,57)*.7);shade(sh,.55*Math.max(inA(3,6),inA(28.4,31.9)*1.25,inA(40.6,47.3),inA(53.5,57)));
   // 1 · hook
   line('JEDAN *DEVELOPER*.',{y:372,s:84,t,a:.25,b:1.5});line('JEDNA *IGRA*.',{y:372,s:104,t,a:1.75,b:2.75});
   line('_MICROSOFT_ JE PLATIO',{y:352,s:72,t,a:2.95,b:5.3});bricks(402,t,3.2,5.3);line('DOLARA',{y:1500,s:92,t,a:4.35,b:5.35,ls:10});
   // 2 · 2009
   line('2009.',{y:470,s:250,t,a:6.55,b:11.25,wt:700});line('*MARKUS PERSSON*',{y:566,s:76,t,a:8.05,b:11.25});line('NOTCH',{y:640,s:56,t,a:8.85,b:11.25,c:C.mu,ls:12});
-  line('INSPIRACIJA',{y:322,s:50,t,a:11.65,b:14.5,c:C.mu,ls:8});line('_INFINIMINER_',{y:424,s:104,t,a:12.1,b:14.5});
+  line('INSPIRACIJA',{y:322,s:50,t,a:11.65,b:13.75,c:C.mu,ls:8});line('_INFINIMINER_',{y:424,s:104,t,a:12.1,b:13.75});
   // 3 · istraži, preživi, gradi
-  line('ISTRAŽI',{y:440,s:170,t,a:17.15,b:18.1,wt:800,f:SO});line('PREŽIVI',{y:440,s:170,t,a:18.38,b:19.25,wt:800,f:SO});line('*GRADI*',{y:440,s:170,t,a:19.56,b:20.65,wt:800,f:SO});
+  line('ISTRAŽI',{y:440,s:170,t,a:17.15,b:18.1,wt:800,f:SO});line('PREŽIVI',{y:440,s:170,t,a:18.38,b:19.25,wt:800,f:SO});line('GRADI',{y:440,s:170,t,a:19.56,b:20.65,wt:800,f:SO});
   // 4 · prodaja, Mojang, 2011
   line('PRODAJA PRIJE',{y:352,s:72,t,a:20.95,b:22.75});line('*PUNE VERZIJE*',{y:438,s:84,t,a:21.35,b:22.75});
   line('NOVI STUDIO',{y:372,s:72,t,a:23.35,b:25.75,ls:6});bricks(424,t,23.7,25.75);
   line('*2011.*',{y:462,s:230,t,a:27.0,b:31.35});line('ZVANIČNO IZDANJE',{y:552,s:64,t,a:27.55,b:31.35,ls:2});
-  const n4=4e6*(1-Math.pow(1-P(t,28.7,30.35),3));counter(fmt(n4)+(t>=30.35?'+':''),1240,150,t,28.7,31.45);line('PRODATO PRIJE PUNE VERZIJE',{y:1310,s:46,t,a:28.95,b:31.4,c:C.tx});
+  const n4=4e6*(1-Math.pow(1-P(t,28.7,30.35),3));counter(fmt(n4)+(t>=30.35?'+':''),1470,150,t,28.7,31.45);line('PRODATO PRIJE PUNE VERZIJE',{y:1546,s:50,t,a:28.95,b:31.4,c:C.tx});
   // 5 · zajednica
   for(const[i,s,a,dy]of[[0,'SERVERI',32.75,-6.6],[1,'MAPE',33.3,-5.4],[2,'VIDEO',33.8,-5.8]]){const b=34.85,k=back(P(t,a,a+.35)),e=P(t,b,b+.2);if(k<=0||e>=1)continue;const p=project([IPOS[i][0],IPOS[i][1]+dy,IPOS[i][2]]);x.save();x.translate(clamp(p[0],190,890),p[1]);x.scale(k,k);x.globalAlpha=1-e;x.font=FT(700,50,SG);x.textAlign='center';x.textBaseline='middle';const w=x.measureText(s).width+52;x.fillStyle='rgba(11,16,20,.82)';x.fillRect(-w/2,-42,w,84);x.fillStyle=i===2?C.or:C.te;x.fillRect(-w/2,34,w,8);x.fillStyle=C.tx;x.fillText(s,0,0);x.restore();}
   // 6 · akvizicija
@@ -163,8 +163,8 @@ function overlay(t){
   line('VRIJEDNOST AKVIZICIJE',{y:330,s:70,t,a:41.05,b:43.45,ls:2});bricks(382,t,41.35,43.45);
   line('*PERSSON* NAPUŠTA',{y:320,s:80,t,a:43.85,b:46.85});line('MOJANG',{y:412,s:88,t,a:44.1,b:46.85});
   // 7 · danas
-  line('I U _UČIONICAMA_',{y:380,s:84,t,a:48.55,b:50.2});
-  const n5=425e6*(1-Math.pow(1-P(t,50.45,52.35),3));counter(fmt(n5)+(t>=52.35?'+':''),400,150,t,50.45,53.2);line('PRODATIH PRIMJERAKA',{y:474,s:54,t,a:50.7,b:53.2});line('SEPTEMBAR 2026.',{y:534,s:42,t,a:50.9,b:53.2,c:C.mu,ls:3});
+  line('I U *UČIONICAMA*',{y:380,s:92,t,a:48.55,b:50.2});
+  const n5=425e6*(1-Math.pow(1-P(t,50.45,52.35),3));counter(fmt(n5)+(t>=52.35?'+':''),400,150,t,50.45,53.2);line('PRODATIH PRIMJERAKA',{y:474,s:54,t,a:50.7,b:53.2});line('SEPTEMBAR 2026.',{y:536,s:44,t,a:50.9,b:53.2,c:C.or,ls:3});
   // 8 · pitanje i petlja
   line('DA LI JE MINECRAFT',{y:330,s:70,t,a:53.6,b:56.55});line('*NAJUTICAJNIJA*',{y:432,s:112,t,a:53.95,b:56.6});line('IGRA SVIH VREMENA?',{y:516,s:70,t,a:54.4,b:56.65});
   line('THE GAMING FILES',{y:1452,s:44,t,a:55.0,b:56.6,ls:6});line('CHILIFY.GG',{y:1506,s:36,t,a:55.2,b:56.6,c:C.mu,ls:4});
@@ -201,7 +201,7 @@ function frame3(t){
   if(t>40.3&&t<47.6){fx.gk.value=.2*P(t,40.5,41.3)*(1-P(t,46.8,47.5));}if(t>3.9&&t<5.9)fx.gk.value=.2*P(t,3.9,4.4)*(1-P(t,5.2,5.8));if(t>35&&t<36.6)fx.gk.value=.8*Math.sin(P(t,35,36.6)*Math.PI);
   if(t>40.6&&t<47.4||t>3.8&&t<5.8)fx.bl.value=.5;const ray=t<6?H1:ST;screen.visible=t>7;screen.u.on.value=out(P(t,7.35,7.95));
   const sr=t<17?60:t<21.5?34:t<30?52:t<37?46:t<47.3?30:t<54.6?58:34,sc=t<17?[0,4,10]:t<21.5?[0,6,2]:t<30?[0,4,4]:t<47.3?[0,14,0]:t<54.6?[0,6,4]:H8;
-  draw({world:!inRoom||wo,room:inRoom,now,prev,sh:t>36.7&&t<47.2?[ST,28]:[sc,sr],roomSh:t<6.3?[H1,20]:[[0,12,50],16],ray,aoR:t<2||t>55.6?.7:inRoom&&t>6?.9:1.6,th:inRoom?1:t<35||t>47.3?1.7:1.05,
+  draw({world:!inRoom||wo,wNear:inRoom?Math.max(.3,(now.p[2]-46.5)*.95+16*(1-smooth(P(t,9.5,14)))):0,room:inRoom,now,prev,sh:t>36.7&&t<47.2?[ST,28]:[sc,sr],roomSh:t<6.3?[H1,20]:[[0,12,50],16],ray,aoR:t<2||t>55.6?.7:inRoom&&t>6?.9:1.6,th:inRoom?1:t<35||t>47.3?1.7:1.05,
     roomLight:()=>{const q=P(t,5.6,7);const r=mixL(LT.dark,LT.room,smooth(q));applyL(r);fx.expo.value=lerp(r.e,LT.day.e*1.12,smooth(P(t,13.9,15.2)));for(let i=0;i<4;i++)lamp(i);const sc=P(t,7.3,8);lamp(0,[0,13.6,49.2],[1.3*sc,3.4*sc,3.2*sc]);lamp(1,[-5,12.6,47.2],[9*q,4.8*q,1.7*q]);lamp(2,[7,22,60],[1.2*q,1.0*q,.9*q]);const d=P(t,11.5,12)*(1-P(t,14.4,14.8));lamp(3,[0,21,51],[2*d,3*d,2.6*d]);}});
 }
 window.renderFrame=(t,o={})=>{t=clamp(t,0,57-1e-6);frame3(t);g.drawImage(gl,0,0);if(o.no2d)return;x=g;x.globalAlpha=1;overlay(t);};
