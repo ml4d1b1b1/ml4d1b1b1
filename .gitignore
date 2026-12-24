@@ -7,3 +7,8 @@ isporuka_minecraft/*.mp4
 isporuka_minecraft/audio/
 __pycache__/
 isporuka_minecraft/*.zip
+ibuypower/audio/*.wav
+isporuka_ibuypower/*.mov
+isporuka_ibuypower/*.mp4
+isporuka_ibuypower/audio/
+isporuka_ibuypower/*.zip
