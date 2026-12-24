@@ -163,7 +163,7 @@ function overlay(t){
   line('VRIJEDNOST AKVIZICIJE',{y:330,s:70,t,a:41.05,b:43.45,ls:2});bricks(382,t,41.35,43.45);
   line('*PERSSON* NAPUŠTA',{y:320,s:80,t,a:43.85,b:46.85});line('MOJANG',{y:412,s:88,t,a:44.1,b:46.85});
   // 7 · danas
-  line('I U *UČIONICAMA*',{y:380,s:92,t,a:48.55,b:50.2});
+  line('I U *UČIONICAMA*',{y:380,s:92,t,a:48.55,b:49.98});
   const n5=425e6*(1-Math.pow(1-P(t,50.45,52.35),3));counter(fmt(n5)+(t>=52.35?'+':''),400,150,t,50.45,53.2);line('PRODATIH PRIMJERAKA',{y:474,s:54,t,a:50.7,b:53.2});line('SEPTEMBAR 2026.',{y:536,s:44,t,a:50.9,b:53.2,c:C.or,ls:3});
   // 8 · pitanje i petlja
   line('DA LI JE MINECRAFT',{y:330,s:70,t,a:53.6,b:56.55});line('*NAJUTICAJNIJA*',{y:432,s:112,t,a:53.95,b:56.6});line('IGRA SVIH VREMENA?',{y:516,s:70,t,a:54.4,b:56.65});
@@ -173,10 +173,10 @@ function overlay(t){
 function place(v,s){for(const m of[v.m,v.mir])if(m&&m.parent!==s)s.add(m);}
 function frame3(t){
   G.time.value=t;const now=camAt(t),prev=camAt(t-1/60);if(t<1/60||t>57-1/120)Object.assign(prev,now);
-  const inRoom=t<15.32,wo=t>7.3&&t<57;place(swarm,inRoom?room:scene);
+  const inRoom=t<15.275,wo=t>7.3&&t<57;place(swarm,inRoom?room:scene);
   world(t);people(t);acts(t);
   // roj
-  let n=0;swarm.visible=true;swarm.u.uGlow.value=1;if(t<7.6)n=sw1(t);else if(t<15.32)n=sw2(t);else if(t>35.1&&t<49.2)n=sw3(t);else if(t>54.3)n=hero(t,H8,P(t,54.3,55.45));else swarm.visible=false;if(swarm.visible)swarm.done(n);
+  let n=0;swarm.visible=true;swarm.u.uGlow.value=1;if(t<7.6)n=sw1(t);else if(t<15.275)n=sw2(t);else if(t>35.1&&t<49.2)n=sw3(t);else if(t>54.3)n=hero(t,H8,P(t,54.3,55.45));else swarm.visible=false;if(swarm.visible)swarm.done(n);
   if(t>3&&t<6)swarm.u.uGlow.value=1+1.6*Math.exp(-Math.max(0,t-4.32)*4)*(t>4.32);if(t>40&&t<47.5)swarm.u.uGlow.value=1+2*Math.exp(-Math.max(0,t-41.25)*3)*(t>41.25);
   const stage=t>35.4&&t<48.2;floor.visible=stage;flU.a.value=smooth(P(t,35.7,36.6))*(1-smooth(P(t,47.2,47.9)));swarm.mir.visible=stage&&swarm.visible;const gk=P(t,40.6,41.3)*(1-P(t,47,47.7));flU.g.value.set(.11*gk+.02,.036*gk+.02,.006*gk+.02);G.fl.value=0;
   // programer za stolom
@@ -189,7 +189,7 @@ function frame3(t){
   const D=dust.u;D.a.value=.5*Math.min(P(t,.1,1.4),1-P(t,55.6,56.9));D.sz.value=1;if(t<2||t>55)D.a.value*=.35;D.col.value.set(.5,.8,.7);D.vel.value.set(0,.35,0);const inS=inRoom||(t>31.5&&t<48)||t>54;D.ctr.value.set(...now.l).lerp(cam.position.clone().set(...now.p),.55);D.box.value.set(34,42,40);if(!inS){D.col.value.set(1,.8,.5);D.a.value*=.35;}if(t>40.6&&t<47.3){D.col.value.set(1.6,.75,.25);D.vel.value.set(0,1.8,0);D.a.value=.8;}
   dust.m.visible=true;(inRoom?room:scene).add(dust.m);
   // optika
-  fx.bl.value=.8;fx.mb.value=.55;fx.aoK.value=.9;fx.vig.value=.42;fx.dof.value=0;fx.foc.value=20;fx.ca.value=0;fx.gk.value=0;fx.flash.value=0;fx.sat.value=1.1;fx.flashC.value.set(1,.42,.12);fx.shk.value.w=0;
+  fx.bl.value=.8;fx.mb.value=.55*(t>14.6&&t<15.275?1-.85*smooth(P(t,14.6,15.2)):1);fx.aoK.value=.9;fx.vig.value=.42;fx.dof.value=0;fx.foc.value=20;fx.ca.value=0;fx.gk.value=0;fx.flash.value=0;fx.sat.value=1.1;fx.flashC.value.set(1,.42,.12);fx.shk.value.w=0;
   const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
   if(t<2)fx.dof.value=.9*(1-P(t,1.1,1.8)),fx.foc.value=dist(now.p,H1)-1.5;if(t>55)fx.dof.value=.9*P(t,55.2,56.3),fx.foc.value=dist(now.p,H8)-1.5;
   if(t>6.6&&t<14.8){fx.foc.value=lerp(20,21,P(t,11,12));fx.dof.value=.35*P(t,6.8,7.6)*(1-P(t,14,14.7));}
@@ -206,7 +206,7 @@ function frame3(t){
 }
 window.renderFrame=(t,o={})=>{t=clamp(t,0,57-1e-6);frame3(t);g.drawImage(gl,0,0);if(o.no2d)return;x=g;x.globalAlpha=1;overlay(t);};
 const CAP=captions();
-window.addCaps=(t,ctx=g)=>{x=ctx;const c=CAP.find(c=>t>=c.a&&t<c.b);if(!c)return;x.save();x.font=FT(700,50,IN);const ws=parse(c.text);let tot=0;for(const w of ws){w.m=x.measureText(w.w).width;tot+=w.m;}const k=o3(P(t,c.a,c.a+.12));x.translate(540,1420);x.scale(.94+.06*k,.94+.06*k);x.fillStyle='rgba(11,16,20,.74)';x.beginPath();x.roundRect(-tot/2-28,-54,tot+56,80,16);x.fill();let X=-tot/2;x.textAlign='left';x.textBaseline='alphabetic';for(const w of ws){x.fillStyle=w.col||C.tx;x.fillText(w.w,X,4);X+=w.m;}x.restore();};
+window.addCaps=(t,ctx=g)=>{x=ctx;const c=CAP.find(c=>t>=c.a&&t<c.b);if(!c)return;x.save();x.font=FT(700,50,IN);const ws=parse(c.text);let tot=0;for(const w of ws){w.m=x.measureText(w.w).width;tot+=w.m;}const k=o3(P(t,c.a,c.a+.12));x.translate(540,1598);x.scale(.94+.06*k,.94+.06*k);x.fillStyle='rgba(11,16,20,.74)';x.beginPath();x.roundRect(-tot/2-28,-54,tot+56,80,16);x.fill();let X=-tot/2;x.textAlign='left';x.textBaseline='alphabetic';for(const w of ws){x.fillStyle=w.col||C.tx;x.fillText(w.w,X,4);X+=w.m;}x.restore();};
 window.capsOnly=t=>{g.clearRect(0,0,W,H);addCaps(t);};
 window.capKey=t=>{const i=CAP.findIndex(c=>t>=c.a&&t<c.b);if(i<0)return'-';return i+':'+Math.min(8,Math.floor((t-CAP[i].a)*60));};
 const SCN=[[0,'1 HOOK'],[6,'2 RADNI PROSTOR'],[15.3,'3 SVIJET'],[20.9,'4 MOJANG / 2011'],[31.5,'5 PLANETA'],[36,'6 AKVIZICIJA'],[47.4,'7 NASLJEĐE'],[53.4,'8 PETLJA']];

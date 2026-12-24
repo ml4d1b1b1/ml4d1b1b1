@@ -13,8 +13,8 @@ Vremena su **planirana**, u sekundama, i odgovaraju animaciji u videu. Kad stign
 | 08,00–09,00 | Markus Persson | Markus Persson | Ilustrativni lik za stolom | Ime se podiže iza maske | Bočni pogled | Tastatura |
 | 09,00–11,50 | poznat kao Notch, objavljuje prvu javnu verziju Minecrafta | prvu javnu verziju | Svijet nastaje iza stakla monitora | Teren izranja u talasu | Kruži iza lika | Tastatura, sitni blokovi |
 | 11,70–13,95 | Inspiracija: Infiniminer, igra kopanja | Infiniminer | Diorama rudnika iznad stola | Blok po blok se vadi iz rude | Podiže pogled | Udarci o kamen |
-| 13,95–15,30 | i slaganja blokova. | slaganja | Izvađeni blokovi već čine kulu | Diorama nestaje, ekran raste | Leti ka monitoru | Riser |
-| 15,30–17,00 | Ideja je jednostavna: | ideja | Monitor je portal, svijet je stvaran | Ivica ekrana izlazi iz kadra | Prolazi kroz ekran | Prolaz, vjetar, ptice |
+| 13,95–15,28 | i slaganja blokova. | slaganja | Izvađeni blokovi već čine kulu | Natpis izlazi na 13,75, diorama nestaje, ekran raste | Leti ka monitoru | Riser |
+| 15,28–17,00 | Ideja je jednostavna: | ideja | Monitor je portal, svijet je stvaran | Ivica ekrana izlazi iz kadra | Prolazi kroz ekran | Prolaz, vjetar, ptice |
 | 17,15–18,20 | istraži, | istraži | Pećina s kristalima, istraživač | Natpis ISTRAŽI | Zaokret od pećine ka liku | Koraci po travi, svjetlucanje |
 | 18,35–19,40 | preživi, | preživi | Dan postaje noć, baklja, oči u mraku | Natpis PREŽIVI | Nisko, uz lik | Udar, cvrčci, puls |
 | 19,45–20,65 | gradi. | gradi | Kućica se slaže odozdo | Blokovi padaju na mjesto, zora | Podiže se | Brzo slaganje |
