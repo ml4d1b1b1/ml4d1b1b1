@@ -50,10 +50,10 @@ const heroRot=t=>(t>28?t-57:t)*.52,heroBob=t=>Math.sin((t>28?t-57:t)*Math.PI*2/3
 function hero(t,ctr,k=1){const f=F.hero,a=heroRot(t),ca=Math.cos(a),sa=Math.sin(a),b=heroBob(t),y=[0,Math.sin(a/2),0,Math.cos(a/2)];for(let i=0;i<f.n;i++){const j=i*3;const q=k>=1?1:back(clamp(k*1.9-R0[i]*.9));const far=(1-q)*9;const X=f.p[j]*(1+far*.25),Y=f.p[j+1]*(1+far*.2),Z=f.p[j+2]*(1+far*.25);setI(i,ctr[0]+X*ca+Z*sa,ctr[1]+Y+b,ctr[2]-X*sa+Z*ca,f.s[j]*q,f.s[j+1]*q,f.s[j+2]*q,f.c,j,f.t,j,f.e[i*2]*(1+.25*Math.sin((t>28?t-57:t)*Math.PI*2/1.9)),f.e[i*2+1]);qA.set(y,i*4);}return f.n;}
 const GR=new Float32Array([...L.gr,...L.gr2,...L.gr3]),DI=new Float32Array([...L.dirt,...L.dirt2,...L.rock2]);
 // 0–6.2: jedan blok → 8 → 64 → hiljade → broj
-function cloudPos(i,t,o){const f=F.hero,cn=f.core,p=i<cn?i:(i*7)%cn,[ix,iy,iz]=M.heroIdx[p];const d1=io3(P(t,1.15,1.65))*3.1,d2=io3(P(t,1.5,2.05))*2.5,d3=io3(P(t,1.9,2.5))*2.2,d4=io3(P(t,2.2,3.0))*7;const q=v=>{const a=v<7?-1:1,b=(v%7)<3.5?-1:1,c=((v%7)%3.5)<1.75?-1:1;return a*d1+b*d2*.62+c*d3*.42;};
+function cloudPos(i,t,o){const f=F.hero,cn=f.core,own=i>=cn&&i<f.n,p=i<cn||own?i:(i*7)%cn,qi=v=>clamp(Math.round(v/M.HB*M.HN+(M.HN-1)/2),0,M.HN-1),[ix,iy,iz]=own?[qi(f.p[i*3]),M.HN-1,qi(f.p[i*3+2])]:M.heroIdx[p];const d1=io3(P(t,1.15,1.65))*3.1,d2=io3(P(t,1.5,2.05))*2.5,d3=io3(P(t,1.9,2.5))*2.2,d4=io3(P(t,2.2,3.0))*7;const q=v=>{const a=v<7?-1:1,b=(v%7)<3.5?-1:1,c=((v%7)%3.5)<1.75?-1:1;return a*d1+b*d2*.62+c*d3*.42;};
   const a=heroRot(t)*(1+.15*d1),ca=Math.cos(a),sa=Math.sin(a),j=p*3;const g=1+io3(P(t,1.9,2.7))*.9;let X=f.p[j]*g+q(ix),Y=f.p[j+1]*g+q(iy)*1.15,Z=f.p[j+2]*g+q(iz);const kx=i<cn?.35:1;X+=(R1[i]-.5)*d4*1.6*kx;Y+=(R2[i]-.5)*d4*2.6*kx;Z+=(R3[i]-.5)*d4*1.7*kx;o[0]=X*ca+Z*sa;o[1]=Y+heroBob(t)*(1-P(t,1.2,2));o[2]=-X*sa+Z*ca;}
 const op=[0,0,0];
-function sw1(t){if(t<1.1)return hero(t,H1);const f=F.hero,B=F.num,D=F.desk,nn=Math.max(B.n,D.n,f.n);
+function sw1(t){if(t<1.1)return hero(t,H1);const f=F.hero,B=F.num,D=F.desk,nn=Math.max(B.n,D.n,f.n);const rw=1-io3(P(t,2.5,3.2)),ra=heroRot(t)*(1+.15*io3(P(t,1.15,1.65))*3.1)*rw/2,rs=Math.sin(ra),rc=Math.cos(ra);
   for(let i=0;i<nn;i++){const j=i*3;cloudPos(i,t,op);const inC=i<f.n,born=inC?1:back(P(t,2.05+R0[i]*.8,2.35+R0[i]*.8));const kb=P(t,1.7,2.4);
     const bs=lerp(.2857,.62+R1[i]*.5,kb)*born;let s0=inC&&kb<1?lerp(f.s[j],bs,kb):bs,s1=inC&&kb<1?lerp(f.s[j+1],bs,kb):bs,s2=inC&&kb<1?lerp(f.s[j+2],bs,kb):bs;
     const gi=(i%3)*3;if(inC)colMix(f.c,j,DI,gi,kb,cc);else cc.set(DI.subarray(gi,gi+3));if(inC)colMix(f.t,j,GR,gi,kb,ct);else ct.set(GR.subarray(gi,gi+3));let e0=inC?f.e[i*2]*(1-kb):0,e1=.08;
@@ -64,7 +64,8 @@ function sw1(t){if(t<1.1)return hero(t,H1);const f=F.hero,B=F.num,D=F.desk,nn=Ma
     const od=5.28+Math.hypot(B.p[j]-2,B.p[j+1])*.018+R0[i]*.12,kx=P(t,od,od+.75);if(kx>0){const r=Math.max(1.5,Math.hypot(X-2.5,Y-1)),e=o3(kx)*7.5;X+=(X-2.5)/r*e;Y+=(Y-1)/r*e;Z+=(R3[i]-.4)*e*1.3;an+=kx*(2+R2[i]*4);}
     X+=H1[0];Y+=H1[1];Z+=H1[2];
     const kd0=5.75+R1[i]*.75,kd=io3(P(t,kd0,kd0+.95));if(kd>0){const has=i<D.n;const q=i<D.n?j:(i%D.n)*3;const sw=Math.sin(kd*Math.PI)*3;X=lerp(X,D.p[q],kd)+sw*(R2[i]-.5);Y=lerp(Y,D.p[q+1],kd)+sw*(R0[i]-.2);Z=lerp(Z,D.p[q+2],kd);const m=has?1:0;s0=lerp(s0,D.s[q]*m,kd);s1=lerp(s1,D.s[q+1]*m,kd);s2=lerp(s2,D.s[q+2]*m,kd);an*=1-kd;if(kd>.999)an=0;colMix(cc,0,D.c,q,kd,cc);colMix(ct,0,D.t,q,kd,ct);e0=lerp(e0,D.e[q/3*2],kd);e1=lerp(e1,D.e[q/3*2+1],kd);}
-    setI(i,X,Y,Z,s0,s1,s2,cc,0,ct,0,e0,e1,0,an);}
+    setI(i,X,Y,Z,s0,s1,s2,cc,0,ct,0,e0,e1,0,an);
+    if(inC&&rw>0){const k=i*4,qx=qA[k],qy=qA[k+1],qz=qA[k+2],qw=qA[k+3];qA[k]=qx*rc-qz*rs;qA[k+1]=qw*rs+qy*rc;qA[k+2]=qz*rc+qx*rs;qA[k+3]=qw*rc-qy*rs;}}
   return nn;}
 // radni prostor + ilustracija koncepta kopanja i slaganja
 const ORE=[L.rock,L.rock2,L.dirt,L.or,L.te].map(c=>new Float32Array(c));
@@ -189,7 +190,7 @@ function frame3(t){
   const D=dust.u;D.a.value=.5*Math.min(P(t,.1,1.4),1-P(t,55.6,56.9));D.sz.value=1;if(t<2||t>55)D.a.value*=.35;D.col.value.set(.5,.8,.7);D.vel.value.set(0,.35,0);const inS=inRoom||(t>31.5&&t<48)||t>54;D.ctr.value.set(...now.l).lerp(cam.position.clone().set(...now.p),.55);D.box.value.set(34,42,40);if(!inS){D.col.value.set(1,.8,.5);D.a.value*=.35;}if(t>40.6&&t<47.3){D.col.value.set(1.6,.75,.25);D.vel.value.set(0,1.8,0);D.a.value=.8;}
   dust.m.visible=true;(inRoom?room:scene).add(dust.m);
   // optika
-  fx.bl.value=.8;fx.mb.value=.55*(t>14.6&&t<15.275?1-.85*smooth(P(t,14.6,15.2)):1);fx.aoK.value=.9;fx.vig.value=.42;fx.dof.value=0;fx.foc.value=20;fx.ca.value=0;fx.gk.value=0;fx.flash.value=0;fx.sat.value=1.1;fx.flashC.value.set(1,.42,.12);fx.shk.value.w=0;
+  fx.bl.value=.8;fx.mb.value=.55*(t>14.6&&t<15.275?1-.98*smooth(P(t,14.6,15.2)):1);fx.aoK.value=.9;fx.vig.value=.42;fx.dof.value=0;fx.foc.value=20;fx.ca.value=0;fx.gk.value=0;fx.flash.value=0;fx.sat.value=1.1;fx.flashC.value.set(1,.42,.12);fx.shk.value.w=0;
   const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
   if(t<2)fx.dof.value=.9*(1-P(t,1.1,1.8)),fx.foc.value=dist(now.p,H1)-1.5;if(t>55)fx.dof.value=.9*P(t,55.2,56.3),fx.foc.value=dist(now.p,H8)-1.5;
   if(t>6.6&&t<14.8){fx.foc.value=lerp(20,21,P(t,11,12));fx.dof.value=.35*P(t,6.8,7.6)*(1-P(t,14,14.7));}
@@ -197,7 +198,7 @@ function frame3(t){
   if(t>43.4&&t<47){fx.foc.value=50;fx.dof.value=0;}
   const hit=(T0,a,p)=>{const q=t-T0;if(q<0||q>1.1)return;fx.ca.value+=.012*a*Math.exp(-q*6);fx.flash.value+=.32*a*Math.exp(-q*9);const s=project(p);fx.shk.value.set(s[0]/W,1-s[1]/H,.04+q*1.25,a*Math.exp(-q*3));};
   cam.position.set(...now.p);cam.fov=now.fov;cam.up.set(0,1,0);cam.lookAt(...now.l);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
-  hit(4.32,.8,H1);hit(41.25,1.15,ST);hit(40.72,.6,ST);hit(55.3,.3,H8);if(t>55)fx.flash.value=0;
+  hit(4.32,.8,H1);hit(41.25,1.15,ST);hit(40.72,.15,ST);hit(55.3,.3,H8);if(t>55)fx.flash.value=0;
   if(t>40.3&&t<47.6){fx.gk.value=.2*P(t,40.5,41.3)*(1-P(t,46.8,47.5));}if(t>3.9&&t<5.9)fx.gk.value=.2*P(t,3.9,4.4)*(1-P(t,5.2,5.8));if(t>35&&t<36.6)fx.gk.value=.8*Math.sin(P(t,35,36.6)*Math.PI);
   if(t>40.6&&t<47.4||t>3.8&&t<5.8)fx.bl.value=.5;const ray=t<6?H1:ST;screen.visible=t>7;screen.u.on.value=out(P(t,7.35,7.95));
   const sr=t<17?60:t<21.5?34:t<30?52:t<37?46:t<47.3?30:t<54.6?58:34,sc=t<17?[0,4,10]:t<21.5?[0,6,2]:t<30?[0,4,4]:t<47.3?[0,14,0]:t<54.6?[0,6,4]:H8;
@@ -206,7 +207,7 @@ function frame3(t){
 }
 window.renderFrame=(t,o={})=>{t=clamp(t,0,57-1e-6);frame3(t);g.drawImage(gl,0,0);if(o.no2d)return;x=g;x.globalAlpha=1;overlay(t);};
 const CAP=captions();
-window.addCaps=(t,ctx=g)=>{x=ctx;const c=CAP.find(c=>t>=c.a&&t<c.b);if(!c)return;x.save();x.font=FT(700,50,IN);const ws=parse(c.text);let tot=0;for(const w of ws){w.m=x.measureText(w.w).width;tot+=w.m;}const k=o3(P(t,c.a,c.a+.12));x.translate(540,1598);x.scale(.94+.06*k,.94+.06*k);x.fillStyle='rgba(11,16,20,.74)';x.beginPath();x.roundRect(-tot/2-28,-54,tot+56,80,16);x.fill();let X=-tot/2;x.textAlign='left';x.textBaseline='alphabetic';for(const w of ws){x.fillStyle=w.col||C.tx;x.fillText(w.w,X,4);X+=w.m;}x.restore();};
+window.addCaps=(t,ctx=g)=>{x=ctx;const c=CAP.find(c=>t>=c.a&&t<c.b);if(!c)return;x.save();x.font=FT(700,50,IN);const ws=parse(c.text);let tot=0;for(const w of ws){w.m=x.measureText(w.w).width;tot+=w.m;}const k=o3(P(t,c.a,c.a+.12));x.translate(540,1612);x.scale(.94+.06*k,.94+.06*k);x.fillStyle='rgba(11,16,20,.74)';x.beginPath();x.roundRect(-tot/2-28,-54,tot+56,80,16);x.fill();let X=-tot/2;x.textAlign='left';x.textBaseline='alphabetic';for(const w of ws){x.fillStyle=w.col||C.tx;x.fillText(w.w,X,4);X+=w.m;}x.restore();};
 window.capsOnly=t=>{g.clearRect(0,0,W,H);addCaps(t);};
 window.capKey=t=>{const i=CAP.findIndex(c=>t>=c.a&&t<c.b);if(i<0)return'-';return i+':'+Math.min(8,Math.floor((t-CAP[i].a)*60));};
 const SCN=[[0,'1 HOOK'],[6,'2 RADNI PROSTOR'],[15.3,'3 SVIJET'],[20.9,'4 MOJANG / 2011'],[31.5,'5 PLANETA'],[36,'6 AKVIZICIJA'],[47.4,'7 NASLJEĐE'],[53.4,'8 PETLJA']];
