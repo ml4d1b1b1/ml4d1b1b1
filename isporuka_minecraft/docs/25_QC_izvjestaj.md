@@ -11,7 +11,7 @@ Provjereno na fajlu `01_FINAL_bez_naratora.mp4`, 24. 12. 2026.
 | Dekodiranje do kraja | Bez grešaka |
 | Zvuk | AAC 48 kHz stereo, −16,2 LUFS, vršno −1,8 dBFS |
 | Petlja | Prvi i zadnji kadar: SSIM 0,94; vizuelno isti položaj bloka i kamere |
-| Master | H.264 ~57 Mb/s, PCM 24-bit |
+| Master | H.264 ~49 Mb/s, PCM 24-bit |
 | Glas | Nema ga; traka `05_naracija_PRAZNO.wav` je tišina |
 
 ## Tri prolaza
