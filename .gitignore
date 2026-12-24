@@ -1,3 +1,8 @@
 node_modules/
 frames/
 project/audio/*.wav
+minecraft/audio/*.wav
+isporuka_minecraft/*.mov
+isporuka_minecraft/*.mp4
+isporuka_minecraft/audio/
+__pycache__/

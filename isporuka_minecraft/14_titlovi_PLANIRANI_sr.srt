@@ -1,0 +1,147 @@
+1
+00:00:00,250 --> 00:00:01,623
+Kako je jedan developer
+
+2
+00:00:01,623 --> 00:00:02,398
+pokrenuo igru
+
+3
+00:00:02,398 --> 00:00:04,129
+zbog koje je Microsoft platio
+
+4
+00:00:04,129 --> 00:00:05,800
+dvije i po milijarde dolara?
+
+5
+00:00:06,250 --> 00:00:07,800
+Maj 2009.
+
+6
+00:00:08,000 --> 00:00:08,719
+Markus Persson,
+
+7
+00:00:08,719 --> 00:00:10,062
+poznat kao Notch, objavljuje
+
+8
+00:00:10,062 --> 00:00:11,500
+prvu javnu verziju Minecrafta.
+
+9
+00:00:11,700 --> 00:00:13,235
+Inspiracija: Infiniminer,
+
+10
+00:00:13,235 --> 00:00:15,200
+igra kopanja i slaganja blokova.
+
+11
+00:00:15,700 --> 00:00:17,200
+Ideja je jednostavna:
+
+12
+00:00:17,200 --> 00:00:18,400
+istraži,
+
+13
+00:00:18,400 --> 00:00:19,600
+preživi,
+
+14
+00:00:19,600 --> 00:00:20,300
+gradi.
+
+15
+00:00:20,900 --> 00:00:21,771
+Igra se prodaje
+
+16
+00:00:21,771 --> 00:00:22,700
+dok još nastaje.
+
+17
+00:00:23,100 --> 00:00:24,430
+Persson sa saradnicima
+
+18
+00:00:24,430 --> 00:00:25,700
+osniva studio Mojang.
+
+19
+00:00:26,000 --> 00:00:27,244
+Do pune verzije,
+
+20
+00:00:27,244 --> 00:00:28,489
+u novembru 2011,
+
+21
+00:00:28,489 --> 00:00:29,578
+prodata su već
+
+22
+00:00:29,578 --> 00:00:31,600
+četiri miliona primjeraka.
+
+23
+00:00:32,000 --> 00:00:32,973
+Zajednica pravi
+
+24
+00:00:32,973 --> 00:00:34,400
+servere, mape i videe.
+
+25
+00:00:35,700 --> 00:00:37,022
+U septembru 2014,
+
+26
+00:00:37,022 --> 00:00:38,578
+Microsoft objavljuje
+
+27
+00:00:38,578 --> 00:00:39,900
+da kupuje Mojang.
+
+28
+00:00:40,500 --> 00:00:41,683
+Cijena: dvije i po
+
+29
+00:00:41,683 --> 00:00:42,800
+milijarde dolara.
+
+30
+00:00:43,800 --> 00:00:44,636
+Persson odlazi.
+
+31
+00:00:44,636 --> 00:00:46,030
+Kaže: nije riječ o novcu,
+
+32
+00:00:46,030 --> 00:00:47,200
+već o zdravom razumu.
+
+33
+00:00:47,600 --> 00:00:49,856
+Danas se igra i u učionicama,
+
+34
+00:00:49,856 --> 00:00:51,411
+a prodato je više od
+
+35
+00:00:51,411 --> 00:00:53,200
+425 miliona primjeraka.
+
+36
+00:00:53,600 --> 00:00:55,195
+Da li je ovo najuticajnija
+
+37
+00:00:55,195 --> 00:00:56,300
+igra svih vremena?
