@@ -12,3 +12,8 @@ isporuka_ibuypower/*.mov
 isporuka_ibuypower/*.mp4
 isporuka_ibuypower/audio/
 isporuka_ibuypower/*.zip
+steam/audio/*.wav
+isporuka_steam/*.mov
+isporuka_steam/*.mp4
+isporuka_steam/audio/
+isporuka_steam/*.zip
