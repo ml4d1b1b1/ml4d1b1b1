@@ -29,7 +29,7 @@ Fajl `01_FINAL_bez_naratora.mp4`, 25. 12. 2026.
 **6. Tehnika, mobilni prikaz i autorska prava.** Titlovi su podignuti iz zone u kojoj TikTok prikazuje opis. Panel naloga, oznake mreže i potpis serijala pomjereni su da ih titl ne prekriva. Tekst na ugovoru i popustima je dobio jači kontrast. Nema snimaka igara, arhive ni stock materijala.
 
 ## Interna ocjena
-Lična procjena, ne mjerenje. Prosjek: **84/100**.
+Lična procjena, ne mjerenje. Prosjek: **85/100**.
 
 | Kriterijum | Ocjena | Šta nedostaje |
 |---|---|---|
