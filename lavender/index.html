@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>The Gaming Files — Lavender Town</title>
+<style>
+@import "node_modules/@fontsource/space-grotesk/500.css";@import "node_modules/@fontsource/space-grotesk/700.css";
+@import "node_modules/@fontsource/sora/800.css";@import "node_modules/@fontsource/inter/500.css";@import "node_modules/@fontsource/inter/700.css";
+@import "node_modules/@fontsource/ibm-plex-mono/500.css";@import "node_modules/@fontsource/ibm-plex-mono/700.css";@import "node_modules/@fontsource/press-start-2p/400.css";
+body{margin:0;background:#000}#out{height:100vh}</style>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// fontovi prvo: teksture sa tekstom crtaju se pri učitavanju modula
+const f=[[500,'Space Grotesk'],[700,'Space Grotesk'],[800,'Sora'],[500,'IBM Plex Mono'],[700,'IBM Plex Mono'],[400,'Press Start 2P']];
+await Promise.all(f.map(([w,n])=>document.fonts.load(`${w} 40px "${n}"`,'ABC čćšžđ ČĆŠŽĐ é')));await import('./src/main.js');</script>

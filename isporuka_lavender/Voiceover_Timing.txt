@@ -1,0 +1,74 @@
+TAJMING NARACIJE: ISTINA O LAVENDER TOWN SINDROMU
+Trajanje videa 58,00 s, 130 riječi. Vremena su PLANIRANA, jer snimak glasa još ne postoji.
+Kad stigne snimak, u Editable_Project/src/script.js mijenjaju se VO (početak i kraj) i CUE (događaji). Slika i efekti se pomjeraju zajedno.
+
+IZGOVOR: Lavender Town = „Lavender Taun“, Red i Green = „Red i Grin“, creepypasta = „kripipasta“.
+1996 = „hiljadu devetsto devedeset šeste“, 2010 = „dvije hiljade desete“.
+TON: miran, kao da prijatelju pričaš nešto čudno. Bez glume i bez „strašnog“ glasa.
+
+1. 00:00.45 – 00:05.00  (4.5 s)
+   TEKST:     Za jednu melodiju iz Pokémona godinama se pričalo da je ubijala djecu.
+   NAGLASAK:  melodiju, ubijala djecu
+   PAUZA:     0,45 s: slika ulazi u ekran konzole
+   KLJUČNE RIJEČI:
+     00:01.45  „melodiju“ → na ekranu se ispisuje LAVENDER TOWN
+
+2. 00:05.45 – 00:11.30  (5.9 s)
+   TEKST:     Sve se navodno dogodilo u Japanu, 1996, kad su izašli Pokémon Red i Green.
+   NAGLASAK:  navodno, 1996
+   PAUZA:     0,65 s: ulazak u kertridž
+   KLJUČNE RIJEČI:
+     00:06.90  „Japanu“ → natpis JAPAN
+     00:07.35  „1996“ → 27. FEBRUAR 1996.
+     00:09.15  „Pokémon Red i Green“ → crveni i zeleni kertridž, natpis naziva
+
+3. 00:11.95 – 00:19.90  (7.9 s)
+   TEKST:     U igri postoji gradić Lavender Town. U njemu je kula u kojoj počivaju preminuli Pokémoni, a muzika je prilično jeziva.
+   NAGLASAK:  kula, preminuli Pokémoni
+   PAUZA:     0,60 s: prozori postaju talasi
+   KLJUČNE RIJEČI:
+     00:13.15  „Lavender Town“ → natpis LAVENDER TOWN
+     00:14.75  „kula“ → kamera kreće uz kulu, natpis POKÉMON TOWER
+
+4. 00:20.50 – 00:28.00  (7.5 s)
+   TEKST:     Po legendi, ta muzika je krila frekvencije koje čuju samo djeca i koje im navodno teško škode.
+   NAGLASAK:  po legendi, samo djeca, navodno
+   PAUZA:     1,25 s: puna tišina na 28,70 do 29,15 s, kursor trepće
+   KLJUČNE RIJEČI:
+     00:22.60  „frekvencije“ → NAVODNE SKRIVENE FREKVENCIJE
+     00:23.55  „čuju samo djeca“ → linija postaje slušalice
+     00:26.05  „teško škode“ → prozori se množe; bez prikaza posljedica
+
+5. 00:29.25 – 00:37.70  (8.5 s)
+   TEKST:     E sad, kad potražiš izvor priče, nešto se ne uklapa. Najraniji pronađeni zapisi su iz 2010. Četrnaest godina poslije igre.
+   NAGLASAK:  ne uklapa, 2010, ČETRNAEST
+   PAUZA:     0,50 s: brojka 14 stoji
+   KLJUČNE RIJEČI:
+     00:30.35  „izvor priče“ → linija postaje vremenska osa
+     00:34.75  „iz 2010“ → osa staje na 2010.
+     00:35.90  „Četrnaest godina“ → 14 GODINA KASNIJE
+
+6. 00:38.20 – 00:48.10  (9.9 s)
+   TEKST:     Najstarija poznata verzija ne krivi muziku, nego grešku u igri. Frekvencije su dopisane tek kasnije. To je creepypasta, izmišljena horor priča s interneta.
+   NAGLASAK:  grešku u igri, tek kasnije, creepypasta
+   PAUZA:     0,50 s: povratak na konzolu
+   KLJUČNE RIJEČI:
+     00:38.35  „Najstarija poznata verzija“ → prva objava, feb. 2010.
+     00:40.35  „grešku u igri“ → istaknuto „skrivena greška“
+     00:41.40  „Frekvencije su dopisane“ → muzika, pa tajne frekvencije, pa „istinita priča“
+     00:46.05  „creepypasta“ → CREEPYPASTA / Internet horor priča
+
+7. 00:48.60 – 00:52.40  (3.8 s)
+   TEKST:     Dokazi da je ta muzika ikoga ubila nikada nisu pronađeni.
+   NAGLASAK:  nikada nisu pronađeni
+   PAUZA:     0,80 s: tišina prije pitanja
+   KLJUČNE RIJEČI:
+     00:48.95  „Dokazi“ → NEMA VJERODOSTOJNIH DOKAZA na ekranu konzole
+
+8. 00:53.20 – 00:57.00  (3.8 s)
+   TEKST:     A tebi? Je l’ bila jeziva i prije nego što si čuo ovu priču?
+   NAGLASAK:  prije nego što si čuo
+   PAUZA:     1,00 s: ekran se gasi, kreće petlja
+   KLJUČNE RIJEČI:
+     00:53.90  „A tebi?“ → potpis THE GAMING FILES / CHILIFY.GG
+     00:56.15  „ovu priču“ → ekran se gasi u početni kadar
