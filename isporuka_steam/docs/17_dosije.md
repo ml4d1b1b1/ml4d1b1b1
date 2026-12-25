@@ -22,7 +22,7 @@ Pristup svim izvorima: 24–25. decembar 2026.
 | 12 | Igra je licencirana, ne prodata | Ugovor o korišćenju Steama [I], 2.A | važeći pri pristupu | „The Content and Services are licensed, not sold. Your license confers no title or ownership“ | Potvrđeno, primarni izvor | Naracija, ekran |
 | 13 | Community 2007, Cloud 2008, Workshop 2011, Steam Deck 2022. | Valve [E], [J] | – | Valveova hronologija | Potvrđeno | Oznake na mreži, bez godina |
 
-**Prije objave provjeri broj 11.** SteamDB i stranice portala nisam mogao otvoriti. Otvori steamdb.info/app/753 i uporedi rekord. Valveova stranica statistike [K] je pri pristupu pokazala vrh od 39.828.604 u posljednjih 48 sati, što je u skladu s tim redom veličine, ali ne potvrđuje rekord.
+**Prije objave provjeri broj 11.** SteamDB i stranice portala nisam mogao otvoriti. Otvori steamdb.info/app/753 i uporedi rekord. Valveova stranica statistike [K] je pri pristupu pokazala vrh od 39.828.604 u posljednjih 48 sati, što je u skladu s tim redom veličine, ali ne potvrđuje rekord. Ponovna pretraga 25. decembra nije našla noviji rekord, ali ne isključuje novi vrh s kraja decembra.
 
 ## 2. Hronologija
 
@@ -94,7 +94,7 @@ Nijedan video nisam pogledao: YouTube i web.archive.org nisu dostupni iz okruže
 - [E] https://store.steampowered.com/sale/steam20 (2023)
 - [F] https://store.steampowered.com/news/446 (19. 9. 2005)
 - [G] https://steamcommunity.com/groups/steamworks/announcements/detail/1697191267930157838 (30. 11. 2018)
-- [H] dotesports, nichegamer, xenospectrum, tech-insider, windowsforum: **samo rezultati pretrage**
+- [H] **Samo rezultati pretrage, 25. 12. 2026:** TweakTown (https://www.tweaktown.com/news/114033/steam-tops-43-5-million-concurrent-users-breaking-previous-record/index.html), KitGuru (https://www.kitguru.net/gaming/joao-silva/steam-breaks-concurrent-user-record-again/), Technetbooks (https://www.technetbooks.com/2026/10/steam-breaks-concurrent-user-record.html), dotesports, nichegamer, xenospectrum
 - [I] https://store.steampowered.com/agreement/
 - [J] https://store.steampowered.com/oldnews/1093 (20. 6. 2007)
 - [K] https://store.steampowered.com/charts/
@@ -102,4 +102,4 @@ Nijedan video nisam pogledao: YouTube i web.archive.org nisu dostupni iz okruže
 - [M] https://store.steampowered.com/steam_refunds/
 - [N] https://partner.steamgames.com/doc/gettingstarted/appfee
 
-**Nisu se učitali, pa ih ne navodim kao pročitane:** SteamDB, dotesports, nichegamer, xenospectrum, gamespot, arhiva GameSpyja, gamingonlinux, engadget, Wikipedia.
+**Nisu se učitali, pa ih ne navodim kao pročitane:** SteamDB, dotesports, nichegamer, xenospectrum, gamespot, arhiva GameSpyja, gamingonlinux, engadget, TweakTown, KitGuru, Wikipedia.
