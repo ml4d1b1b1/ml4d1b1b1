@@ -1,0 +1,14 @@
+// node render.mjs still 0 1.5 …   → frames/s*.jpg
+// node render.mjs video out.mp4   → 1080x1920, 30 fps, 4 procesa (CAPS=1 titlovi, TAG=1 oznaka animatika)
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import {spawn,execFileSync} from 'child_process';
+const {chromium}=createRequire(import.meta.url)('playwright');const root=path.dirname(new URL(import.meta.url).pathname),FPS=30;fs.mkdirSync(root+'/frames',{recursive:true});
+const mt={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));
+let errs=0;const open=async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{errs++;console.log('[err]',e.message);});await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`);await p.waitForFunction('window.ready',{timeout:30000});return[b,p];};
+const o=JSON.stringify({caps:!!process.env.CAPS,tag:!!process.env.TAG});
+const grab=async(p,t)=>Buffer.from(await p.evaluate(`(async()=>{render(${t},${o});const b=await new Promise(r=>document.getElementById('c').toBlob(r,'image/jpeg',.96));const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);})()`),'base64');
+const T0=Date.now(),[,,mode,...a]=process.argv;
+if(mode==='still'){const[b,p]=await open();for(const t of a)fs.writeFileSync(`${root}/frames/s${(+t).toFixed(2).padStart(5,'0')}.jpg`,await grab(p,+t));await b.close();}
+else{const J=4;let N;await Promise.all([...Array(J).keys()].map(async k=>{const[b,p]=await open();N=Math.round(await p.evaluate('DUR')*FPS);const c=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`${root}/frames/p${k}.mp4`],{stdio:['pipe','inherit','inherit']});for(let i=Math.floor(N*k/J);i<Math.floor(N*(k+1)/J);i++)await new Promise(async r=>c.stdin.write(await grab(p,i/FPS),r));c.stdin.end();await new Promise(r=>c.on('close',r));await b.close();}));
+ fs.writeFileSync(root+'/frames/l.txt',[...Array(J).keys()].map(k=>`file 'p${k}.mp4'`).join('\n'));execFileSync('ffmpeg',['-y','-loglevel','error','-f','concat','-i',root+'/frames/l.txt','-c','copy','-movflags','+faststart',a[0]]);}
+srv.close();console.log('greške:',errs,'vrijeme',((Date.now()-T0)/1000).toFixed(1)+'s');
