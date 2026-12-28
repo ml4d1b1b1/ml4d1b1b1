@@ -1,6 +1,6 @@
 import * as T from 'three';
 const J=u=>fetch(u).then(r=>r.json()),tm=await J('/film/tajming.json'),geo=await J('/bake/geo.json'),L=await J('/board/layout.json');
-const W=1080,H=1920,FOV=35,D2R=Math.PI/180,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const SK=+new URLSearchParams(location.search).get('s')||1,W=1080*SK,H=1920*SK,FOV=35,D2R=Math.PI/180,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const rn=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});rn.setSize(W,H,false);rn.outputColorSpace=T.LinearSRGBColorSpace;rn.autoClear=false;
 const img=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(Error('nema '+u));i.src=u});
 const tex=async(u,mip=true)=>{const t=new T.Texture(await img(u));t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=mip;t.minFilter=mip?T.LinearMipmapLinearFilter:T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t};
@@ -8,9 +8,9 @@ const base=await tex('/bake/baza.jpg'),kon=await tex('/bake/konac.jpg'),clipT=[n
 const buf=await(await fetch('/bake/geo.bin')).arrayBuffer(),G={};
 for(const g of geo.groups){const b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(new Float32Array(buf,g.o,g.nv*3),3));let o=g.o+g.nv*12;if(g.nn){b.setAttribute('normal',new T.BufferAttribute(new Float32Array(buf,o,g.nn*3),3));o+=g.nn*12;}b.setIndex(new T.BufferAttribute(new Uint32Array(buf,o,g.ni),1));G[g.n]=b;}
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(FOV,W/H,.3,80);cam.matrixAutoUpdate=false;
-const U={uQ:{value:0},uW:{value:0},uC:{value:new T.Vector3()},uK:{value:0},uV:{value:clipT[0]},uM:{value:clipT[1]},uMa:{value:0},uR:{value:0}};
-const light=`uniform float uQ,uW;uniform vec3 uC;
-float lit(vec2 p){vec2 d=max(abs(p-vec2(.65,-6.75))-vec2(1.95,1.12),0.);float q=1.-smoothstep(.0,.75,length(d));float a=mix(1.,mix(.006,1.,uQ),q);vec2 e=max(abs(p-vec2(-3.3,-4.7))-vec2(1.4,.62),0.);a*=mix(1.,mix(.012,1.,uW),1.-smoothstep(0.,.55,length(e)));return a*mix(1.,.5,smoothstep(.35,1.25,length((p-uC.xy)/vec2(uC.z,uC.z*1.6))));}`;
+const U={uQ:{value:0},uW:{value:0},uT:{value:0},uC:{value:new T.Vector3()},uK:{value:0},uV:{value:clipT[0]},uM:{value:clipT[1]},uMa:{value:0},uR:{value:0}};
+const light=`uniform float uQ,uW,uT;uniform vec3 uC;
+float lit(vec2 p){vec2 d=max(abs(p-vec2(.65,-6.75))-vec2(1.95,1.12),0.);float q=1.-smoothstep(.0,.75,length(d));float a=mix(1.,mix(.006,1.,uQ),q);vec2 e=max(abs(p-vec2(-3.3,-4.7))-vec2(1.4,.62),0.);a*=mix(1.,mix(.012,1.,uW),1.-smoothstep(0.,.55,length(e)));vec2 h=max(abs(p-vec2(3.55,-.55))-vec2(1.05,1.75),0.);a*=mix(1.,mix(.03,1.,uT),1.-smoothstep(0.,.5,length(h)));return a*mix(1.,.5,smoothstep(.35,1.25,length((p-uC.xy)/vec2(uC.z,uC.z*1.6))));}`;
 const cb=L.papers.cabin,vs='varying vec3 P;varying vec3 V;void main(){P=position;V=cameraPosition-position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}';
 const baked=(map,vid)=>new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...U,m:{value:map}},vertexShader:vs,fragmentShader:`varying vec3 P;uniform sampler2D m,uV;${light}
 void main(){vec3 c=texture2D(m,vec2(P.x/12.2+.5,P.y/19.2+.5)).rgb;
@@ -28,7 +28,7 @@ const mi=L.mirror;
 sc.add(new T.Mesh(G.staklo,new T.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:`varying vec3 P;varying vec3 V;uniform sampler2D uM;uniform float uMa,uR;${light}
 void main(){vec2 q=(P.xy-vec2(${mi.x},${mi.y}))/${mi.rad};float r=length(q);vec3 v=normalize(V);vec2 f=q*.22-v.xy*vec2(1.,1.);
 vec3 g=vec3(.012,.009,.007)+vec3(.55,.36,.18)*.16*exp(-14.*dot(f-vec2(.22,.30),f-vec2(.22,.30)))+vec3(.03,.02,.012)*smoothstep(-1.,1.,q.y);
-vec3 c=texture2D(uM,q*.5+.5).rgb*mix(1.,.25,smoothstep(.72,1.,r));c=pow(c,vec3(1.18))*1.3;c=mix(g,c+g*.10,uMa);
+vec3 c=texture2D(uM,q*.5+.5).rgb*mix(1.,.25,smoothstep(.72,1.,r));c=pow(c,vec3(1.05))*1.35;c=mix(g,c+g*.10,uMa);
 vec2 e=(q-vec2(.10,-.04))/vec2(.29,.62);float a=atan(e.y,e.x)+.12*sin(3.*atan(e.y,e.x)),rr=length(e)+.03*sin(4.*a+1.);float ph=mod(atan(e.y,e.x)+2.2,6.28318)/6.28318;float w=.055+.012*sin(ph*40.);
 float ring=smoothstep(w,w-.03,abs(rr-1.))*step(ph,uR)*step(.001,uR);c=mix(c,vec3(.50,.028,.022),ring*.92);gl_FragColor=vec4(c*lit(P.xy),1.);}`})));
 // prasina
@@ -54,9 +54,9 @@ const cnt={koliba:0,ogledalo:0};for(const k in cnt)cnt[k]=await J('/broj/'+k);
 async function clip(k,i,t){const n=clamp(Math.floor(i),0,cnt[k]-1)+1;if(cache[k]===n)return;cache[k]=n;t.image=await img(`/clip/${k}/${String(n).padStart(3,'0')}.jpg`);t.needsUpdate=true;}
 const logo=await img('/assets/logo.png'),lc=await (async()=>{const c=document.createElement('canvas');c.width=logo.width;c.height=logo.height;const x=c.getContext('2d');x.drawImage(logo,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let a=1e9,b=1e9,e=0,f=0;for(let j=0;j<c.height;j+=2)for(let i=0;i<c.width;i+=2)if(d[(j*c.width+i)*4+3]>12){a=Math.min(a,i);b=Math.min(b,j);e=Math.max(e,i);f=Math.max(f,j)}return[a,b,e-a,f-b]})();
 for(const[f,s]of[['CP','courier-prime-latin-700-normal']])document.fonts.add(await new FontFace(f,`url(/fonts/${s}.woff2)`).load());
-const out=document.getElementById('out'),o2=out.getContext('2d');
+const out=document.getElementById('out');out.width=W;out.height=H;const o2=out.getContext('2d');
 window.renderFrame=async(t,N=18,ov=true)=>{await clip('koliba',(t-tm.koliba[0])*30,clipT[0]);await clip('ogledalo',(t-tm.ogledalo[0])*30,clipT[1]);
-U.uQ.value=ss(tm.lampa[0],tm.lampa[0]+tm.lampa[1],t)*(1-ss(57.2,58.6,t));U.uW.value=ss(46,47,t)*(1-ss(57.2,58.6,t));U.uMa.value=ss(28.2,29.1,t)*(1-.75*ss(33.2,35,t));U.uR.value=clamp((t-tm.krug[0])/tm.krug[1])*(t>57.5?0:1);
+U.uQ.value=ss(tm.lampa[0],tm.lampa[0]+tm.lampa[1],t)*(1-ss(57.2,58.6,t));U.uT.value=ss(33,33.9,t)*(1-ss(57.2,58.6,t));U.uW.value=ss(46,47,t)*(1-ss(57.2,58.6,t));U.uMa.value=ss(28.2,29.1,t)*(1-.75*ss(33.2,35,t));U.uR.value=clamp((t-tm.krug[0])/tm.krug[1])*(t>57.5?0:1);
 for(let i=0;i<NP;i++){const v=dv[i];dp[i*3]=v[0]+.25*Math.sin(t*.21*v[4]+v[3]);dp[i*3+1]=v[1]+.3*Math.sin(t*.17*v[4]+v[3]*2);dp[i*3+2]=v[2]+.2*Math.sin(t*.25+v[3]);}dg.attributes.position.needsUpdate=true;
 rn.setRenderTarget(B);rn.setClearColor(0,1);rn.clear();for(let i=0;i<N;i++){const r=Math.sqrt((i+.5)/N),a=i*2.39996;pose(t+(hal(i+1,2)-.5)*.5/30,r*Math.cos(a),r*Math.sin(a),hal(i+1,3)-.5,hal(i+1,5)-.5);rn.setRenderTarget(A);rn.setClearColor(0x030201,1);rn.clear();rn.render(sc,cam);rn.setRenderTarget(B);q.material=add;add.uniforms.w.value=1/N;rn.render(qs,qc);}
 rn.setRenderTarget(null);q.material=fin;fin.uniforms.s.value=Math.round(t*30)%997;rn.render(qs,qc);o2.drawImage(rn.domElement,0,0);
