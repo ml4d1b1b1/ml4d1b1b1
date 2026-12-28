@@ -40,10 +40,10 @@ gl_Position=shM*vec4(w,1.);
 gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
 #endif
 }`;
-const FI=`precision highp float;varying vec3 vW,vN,vC,vO,vS;varying vec4 vM;`+LIB+`void main(){vec3 n=normalize(vN);vec3 an=abs(n);vec3 lo=vO+vM.w*3.7;
+const FI=`precision highp float;varying vec3 vW,vN,vC,vO,vS;varying vec4 vM;`+LIB+`void main(){vec3 n=normalize(vN);vec3 an=abs(n);float ph=vM.w;vec3 P=vW;if(ph>5.){ph-=10.;P-=vec3(9.6,-8.9,-138.);}vec3 lo=vO+ph*3.7;
  vec3 e=vS*.5-abs(vO);float ed=min(max(e.x,min(e.y,e.z)),max(min(e.x,e.y),e.z)); // rastojanje do ivice
- bool top=an.y>.6;vec2 uv=top?vW.xz:(an.x>an.z?vec2(lo.z,vW.y):vec2(lo.x,vW.y));
- vec3 b1=texture2D(n2,uv*.09+vM.w).rgb,b2=texture2D(n2,uv*.61+vM.w*2.).rgb;vec3 a=vC;float gl=vM.y;
+ bool top=an.y>.6;vec2 uv=top?P.xz:(an.x>an.z?vec2(lo.z,P.y):vec2(lo.x,P.y));
+ vec3 b1=texture2D(n2,uv*.09+ph).rgb,b2=texture2D(n2,uv*.61+ph*2.).rgb;vec3 a=vC;float gl=vM.y;
  if(vM.x<1.5){float big=b1.r-.5,fine=b2.g-.5;a*=1.+big*.55+fine*.34;
   float st=texture2D(n2,vec2(uv.x*.55,uv.y*.035)).g;if(!top)a*=1.-smoothstep(.5,.72,st)*.22*smoothstep(0.,2.5,vS.y);
   if(vM.x<.5){vec2 g=abs(fract(uv/vec2(1.8,1.2)+vec2(.5,.0))-.5)*vec2(1.8,1.2);float fw=length(fwidth(uv))*.8+.0015;float ln=1.-smoothstep(.007,.007+fw,min(.9-g.x,.6-g.y));a*=1.-ln*.42*(top?.5:1.);

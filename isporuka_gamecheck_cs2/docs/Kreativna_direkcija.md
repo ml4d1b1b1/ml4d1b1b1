@@ -41,7 +41,7 @@ Podaci su dio prostora: 52 mjeseca recenzija su 52 betonska stuba po kojima kani
 
 | Vrijeme | Kamera i kanister | Tekst glasa | Podatak u prostoru |
 |---|---|---|---|
-| 0–8,7 | Nisko iza kanistera kroz prolaz, lijevo pa desno, ulazak u smoke | CS:GO 95, CS2 79, jesmo li prešli na goru igru | 95 % i 79 % na pločama |
+| 0–8,7 | Nisko iza kanistera kroz prolaz, između dvije ploče, ulazak u smoke | CS:GO 95, CS2 79, jesmo li prešli na goru igru | 95 % i 79 % na pločama |
 | 8,7–19,4 | Izlazak iz smokea na vrh grafikona, kamera izlazi u stranu | Gašenje, manje mapa, pad na 62 | 52 stuba, 90 % i 62 % na njima |
 | 19,4–28,3 | Pad u dvorište; metak otvara smoke; prolazak kroz kapije; zaustavljanje i skener | Smoke, sub-tick, žalbe | Kapije razmaknute 1/64 s, TICK 1 i TICK 2, stvarna recenzija |
 | 28,3–33,8 | Pored bloka, pa iznad kruga skoka | Peeker's advantage, skok | −16 ms, januar 2026. |
