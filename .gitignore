@@ -17,3 +17,11 @@ isporuka_steam/*.mov
 isporuka_steam/*.mp4
 isporuka_steam/audio/
 isporuka_steam/*.zip
+gamecheck_cs2/audio/*.wav
+gamecheck_cs2/footage/*
+!gamecheck_cs2/footage/README.md
+!gamecheck_cs2/footage/pripremi.sh
+isporuka_gamecheck_cs2/*.mp4
+isporuka_gamecheck_cs2/*.zip
+isporuka_gamecheck_cs2/audio/
+gamecheck_cs2/brandkit/*.mov

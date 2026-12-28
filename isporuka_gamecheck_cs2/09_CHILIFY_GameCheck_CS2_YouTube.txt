@@ -1,0 +1,29 @@
+=== NASLOVI ===
+1. CS2 vs CS:GO: da li je CS2 danas bolji? (preporučen)
+2. CS:GO 95 %, CS2 79 %. Koja igra je bolja?
+3. CS2 recenzija krajem 2026: šta je Valve popravio
+4. Da li se CS2 oporavio od lošeg starta?
+5. CS2 poslije tri godine: naša ocjena
+
+=== OPIS ===
+Da li je Counter-Strike 2 danas bolji od CS:GO-a? GAME CHECK prolazi kroz Steam recenzije, sub-tick, smokeove, cheatere i vraćene mape i daje ocjenu CHILIFY.GG: 7,6.
+
+Procenti sa početka su Steam recenzije iz posljednjih 30 dana na dan 28. 12. 2026. Nova CS:GO stranica ima mnogo manje recenzija od CS2, pa to nije poređenje iste publike. Podatak o cheaterima je iz Leetifyjeve analize i važi za otvorene cheatere na Premier rejtingu 25.000 i više.
+Prikazi smokea i sub-ticka su ilustracije, ne snimci igre.
+
+#cs2 #csgo #counterstrike
+
+=== KLJUČNE RIJEČI ===
+cs2 vs csgo, counter-strike 2 recenzija, cs2 2026, csgo steam, cs2 sub-tick, cs2 cheateri, cs2 premier, cs2 cache, cs2 ocjena, cs2 na srpskom
+
+=== PINNED KOMENTAR ===
+Po čemu CS:GO i dalje pobjeđuje CS2: pucanje, kretanje ili performanse?
+
+=== IZVORI ===
+Steam CS2: https://store.steampowered.com/app/730/
+Steam CS:GO: https://store.steampowered.com/app/4465480/
+Valve patch notes: https://store.steampowered.com/news/app/730
+Leetify o cheaterima: https://leetify.com/blog/blatant-cheaters-are-getting-cooldowns/
+
+=== NAPOMENA (ne objavljuj) ===
+Kad ubaciš pravi gameplay, provjeri da li rečenica o ilustracijama i dalje odgovara.
