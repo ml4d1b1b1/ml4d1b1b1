@@ -137,12 +137,13 @@ SH={ # polozaj kamere, meta, zarizna duzina, blenda, fokus
 'izjava':((.4,-9.2,10.8),(.62,-6.4,.05),42,.06,(.6,-6.7,.1)),
 'zavrsni':((-.5,-3.4,18.5),(0,.35,0),42,.05,(0,.9,.1))}
 ROLL={'hook':-4,'otkrice':2,'izjava':-1.5,'zavrsni':0}
-loc,tgt,foc,ap,fp=SH[shot]
+BAKE=shot in('bake0','bake1','geo')
+loc,tgt,foc,ap,fp=SH['tabla' if BAKE else shot]
 warm=(1,.76,.50)
 light('SPOT',(5.2,8.6,9.5),(-.3,-.4,0),5200,warm,.55,ang=1.75)
 light('AREA',(-8,-9,9),(0,-3,0),190,(1,.72,.48),7)
 light('AREA',(-9,5,6),(0,3,0),60,(.55,.68,.85),5)
-light('AREA',(tgt[0]+2.5,tgt[1]+3,4),tgt,0 if shot in('tabla','zavrsni') else 35,warm,1.2)
+light('AREA',(tgt[0]+2.5,tgt[1]+3,4),tgt,0 if BAKE or shot in('tabla','zavrsni') else 35,warm,1.2)
 wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(.02,.014,.01,1)
 cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);sc.collection.objects.link(cam);sc.camera=cam;cd.sensor_fit='VERTICAL';cd.sensor_height=30;cd.lens=foc
 back=(Vector(loc)-Vector(tgt)).normalized();rt=Vector((0,1,0)).cross(back).normalized();upv=back.cross(rt)
@@ -152,4 +153,32 @@ if ap:cd.dof.use_dof=True;cd.dof.focus_distance=(Vector(fp)-Vector(loc)).length;
 sc.render.engine='CYCLES';cy_=sc.cycles;cy_.device='CPU';cy_.samples=SPP;cy_.use_adaptive_sampling=True;cy_.adaptive_threshold=.03;cy_.use_denoising=True;cy_.max_bounces=5;cy_.sample_clamp_indirect=4
 sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.filepath=os.path.abspath(OUT);sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.6
 if os.environ.get('BLEND'):bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.environ['BLEND']))
+MET={'mesing','celik','gvozdje','caura','staklo'};STR={'konac','vlakna'}
+def kind(o):
+    m=o.data.materials[0].name.split('.')[0];return 2 if m in MET else 1 if m in STR else 0
+if BAKE:
+    obs=[o for o in sc.objects if o.type in('MESH','CURVE')]
+    if shot=='geo':
+        import numpy as np
+        dg=bpy.context.evaluated_depsgraph_get();man=[];blob=b''
+        gr={}
+        for o in obs:gr.setdefault(o.data.materials[0].name if kind(o)==2 else('konac' if kind(o)==1 else 'baza'),[]).append(o)
+        for n,l in gr.items():
+            V=[];N_=[];I=[];b0=0
+            for o in l:
+                ev=o.evaluated_get(dg);me=ev.to_mesh();me.calc_loop_triangles();M_=ev.matrix_world;nm=M_.to_3x3().inverted().transposed()
+                sp_=n!='baza' and n!='konac'
+                if sp_:
+                    cn=me.corner_normals
+                    for t in me.loop_triangles:
+                        for li in t.loops:V.append(tuple(M_@me.vertices[me.loops[li].vertex_index].co));N_.append(tuple((nm@cn[li].vector).normalized()));I.append(len(V)-1)
+                else:
+                    b0=len(V);V+=[tuple(M_@v.co) for v in me.vertices];I+=[b0+i for t in me.loop_triangles for i in t.vertices]
+                ev.to_mesh_clear()
+            d={'n':n,'o':len(blob),'nv':len(V),'ni':len(I),'nn':len(N_)};blob+=np.array(V,'f4').tobytes()+np.array(N_,'f4').tobytes()+np.array(I,'u4').tobytes();man.append(d)
+        open(OUT+'.bin','wb').write(blob);json.dump({'groups':man,'info':{k:list(v) for k,v in info.items()}},open(OUT+'.json','w'));print(man);sys.exit()
+    want=0 if shot=='bake0' else 1
+    for o in obs:o.visible_camera=kind(o)==want
+    cd.type='ORTHO';cd.dof.use_dof=False;cd.ortho_scale=19.2;cam.matrix_world=Matrix.Translation((0,0,25));sc.render.film_transparent=want==1
+    sc.render.image_settings.color_mode='RGBA' if want else 'RGB'
 bpy.ops.render.render(write_still=True)

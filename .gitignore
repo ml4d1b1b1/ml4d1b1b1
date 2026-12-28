@@ -17,3 +17,13 @@ isporuka_steam/*.mov
 isporuka_steam/*.mp4
 isporuka_steam/audio/
 isporuka_steam/*.zip
+case006/assets/portret.jpg
+case006/board/tex/portrait.png
+case006/clip/koliba/
+case006/clip/ogledalo/
+case006/bake/*
+!case006/bake/spremi.py
+case006/audio/*.wav
+case006/film/titl/
+case006/*.mp4
+case006/*.zip
