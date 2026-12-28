@@ -28,7 +28,7 @@ RDR2 je izašao poslije RDR1, a radnja mu je ranija.
 | Zna li unaprijed za grob? | Nagovještaj. Igra to ne izgovara, pa ne tvrdimo da je znao. | C |
 | Portret | Do četiri posjete; posljednja faza tek poslije epiloga, kao Džon. | A |
 | Treba li 100%? | Gameranx tvrdi da treba, Wiki traži samo epilog. Sporno, ne koristimo. | - |
-| Ogledalo | Vidi se kad je portret gotov, nestaje kad se igrač okrene. | A |
+| Ogledalo | Vidi se kad je portret gotov, nestaje kad se igrač okrene. Lik u tamnom odijelu iza Džona vidi se i na snimku autora projekta (slaganje 24 kadra); da nestaje kad se okrene potvrđeno je samo tekstom. | A |
 | Uticaj časti | Mijenja slike životinja u kolibi, ne i portret. | A |
 | Natpisi | Jedan govori o prevelikoj cijeni plaćenoj za umjetnost. | A |
 | Čiji je to natpis? | Povezivanje sa Houserovim „umjetnikom“ je naš zaključak. | C |

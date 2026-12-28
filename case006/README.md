@@ -7,3 +7,13 @@
 `board/tabla.blend` se može otvoriti u Blenderu, sa upakovanim teksturama.
 Fontovi: Courier Prime i Caveat (SIL Open Font License).
 Portret i kadrovi iz igre nisu dio projekta; dodaje ih vlasnik projekta.
+
+## Film
+4. Svjetlo se računa jednom: `python board/scene.py geo|bake0|bake1 ...` pa `python bake/spremi.py`.
+5. `cd film && npm i`, zatim `node film/render.mjs still 4.8 31` za probne kadrove ili `node film/render.mjs` za cijeli film (nastavlja gdje je stao).
+6. `python audio/synth.py` pravi muziku i efekte (sve je sintetisano, bez uzoraka i bez zvuka igre).
+7. `bash film/sklopi.sh` pravi 01, 02 i 03.
+8. `bash film/dodaj_glas.sh glas.wav izlaz.mp4 0.6` dodaje snimljen glas na verziju bez titlova; treći broj je pomak u sekundama.
+
+Vremena, kamera i titlovi su u `film/tajming.json`. Tok: koraci 1, 2, 4, 5, 6, 7.
+Portret, kadrovi iz snimka i velike teksture nisu u repozitoriju; nalaze se u `07_CHILIFY_Case006_Project.zip`.
