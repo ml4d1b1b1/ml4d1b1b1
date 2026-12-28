@@ -6,7 +6,7 @@ cd "$(dirname "$0")"; O=../isporuka_gamecheck_cs2; mkdir -p $O; set -e
 for i in $(seq -f %03g 0 57); do echo "file 'a$i.mp4'"; done > frames/a.txt
 lufs(){ ffmpeg -hide_banner -nostats -i "$1" -af ebur128=framelog=quiet -f null - 2>&1 | grep -oP '^\s+I:\s+\K-?[0-9.]+'; }
 norm(){ # $1 ulaz $2 izlaz: pojačanje do -14 LUFS + limiter ispod -1 dBTP
-  g=$(python3 -c "print(round(-14-($(lufs $1)),2))"); for k in 1 2 3; do ffmpeg -y -loglevel error -i $1 -af "volume=${g}dB,aresample=192000,alimiter=limit=0.82:attack=4:release=90:level=disabled,aresample=48000" -c:a pcm_s24le $2; g=$(python3 -c "print(round($g+(-14-($(lufs $2))),2))"); done; echo "$2 $(lufs $2) LUFS"; }
+  g=$(python3 -c "print(round(-14-($(lufs $1)),2))"); for k in 1 2 3; do ffmpeg -y -loglevel error -i $1 -af "volume=${g}dB,aresample=192000,alimiter=limit=0.76:attack=4:release=90:level=disabled,aresample=48000" -c:a pcm_s24le $2; g=$(python3 -c "print(round($g+(-14-($(lufs $2))),2))"); done; echo "$2 $(lufs $2) LUFS"; }
 norm audio/miks_bez_glasa.wav frames/bez_glasa.wav
 if [ -n "$VO" ]; then
   VG=$(python3 -c "print(round(-17-($(lufs $VO)),2))")

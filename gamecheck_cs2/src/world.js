@@ -14,7 +14,7 @@ function start(o){const[X,Y,Z]=o,P=(x,y,z)=>[X+x,Y+y,Z+z];
  S.put(P(0,Y0+6.9,-5.5),[7.6,.5,1.1],c(C1,.9));S.put(P(0,Y0+7.4,-20.5),[7.6,.5,1.1],c(C1,.9));
  S.put(P(-1.72,Y0+2.35,-9.6),[3.3,4.7,.36],c(C2,1.08),[0,.2,0],.36);S.put(P(1.74,Y0+2.35,-16.4),[3.3,4.7,.36],c(C2,1.02),[0,.2,0],-.36);
  PCT.forEach((p,i)=>{const h=p*.1;S.put(P(0,h/2,TZ-(i+.5)*BZ),[4.4,h,BZ*.985],i===13?c(OR,.72):c(i%12===4?C2:C1,.82+.16*((i*7)%3)),[i===13?1:.6,.22,0]);});}
-start([0,0,0]);start(O);
+start([0,0,0]);{const n=S.n;start(O);for(let i=0;i<n;i++)S.M.array[(n+i)*4+3]=S.M.array[i*4+3];} // isti beton u kopiji: čista petlja
 function startText(o){const[X,Y,Z]=o;const r=.36,q=(a,b,z,ry)=>[X+a,Y+Y0+b,Z+z];
  const L=(sx,z,ry,big,l1,l2,col)=>decal(3.1,4.4,[{t:l1,s:.40,y:.42},{t:big,s:1.62,y:1.62,c:col,max:3.0},{t:'POZITIVNIH',s:.36,y:2.72},{t:'RECENZIJA',s:.36,y:3.12},{t:l2,s:.17,y:3.62,w:700,f:'Inter',c:'#3a444c'}],{p:[X+sx+Math.sin(ry)*.19,Y+Y0+2.35,Z+z+Math.cos(ry)*.19],ry});
  L(-1.72,-9.6,r,'95%','CS:GO','STEAM, POSLJEDNJIH 30 DANA','#0B1014');L(1.74,-16.4,-r,'79%','CS2','STEAM, POSLJEDNJIH 30 DANA','#D9540A');}
