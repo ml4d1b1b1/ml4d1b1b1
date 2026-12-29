@@ -4,7 +4,7 @@ export const cv=document.getElementById('out'),x=cv.getContext('2d');export cons
 export const F={so:'800 {}px Sora',sg:'700 {}px "Space Grotesk"',sm:'500 {}px "Space Grotesk"',px:'400 {}px "Jersey 10"',pm:'400 {}px "Jersey 10"',inn:'600 {}px Inter'};
 export const font=(f,s)=>{x.font=F[f].replace('{}',s);};
 export const logo=new Image();logo.src='assets/logo.png';await logo.decode();
-const lg=document.createElement('canvas');lg.width=lg.height=1024;{const c=lg.getContext('2d');c.drawImage(logo,0,0);const d=c.getImageData(0,0,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4){const m=Math.max(a[i],a[i+1],a[i+2]);if(m>0){const k=255/m;a[i]*=k;a[i+1]*=k;a[i+2]*=k;}a[i+3]=m;}c.putImageData(d,0,0);}
+export const lg=document.createElement('canvas');lg.width=lg.height=1024;{const c=lg.getContext('2d');c.drawImage(logo,0,0);const d=c.getImageData(0,0,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4){const m=Math.max(a[i],a[i+1],a[i+2]);if(m>0){const k=255/m;a[i]*=k;a[i+1]*=k;a[i+2]*=k;}a[i+3]=m;}c.putImageData(d,0,0);}
 export function drawLogo(cx,y,h,al=1){const s=h/(890-125);x.save();x.globalAlpha=al;x.shadowColor='rgba(6,9,12,.85)';x.shadowBlur=14;x.drawImage(lg,215,115,600,785,cx-600*s/2,y,600*s,785*s);x.restore();}
 // red teksta: a ulaz, b izlaz; otkriva se maskom odozdo, izlazi maskom nagore
 export function tx(s,X,Y,o={}){const t=o.t,k=o.a==null?1:out(P(t,o.a,o.a+(o.d||.32))),q=o.b==null?0:Math.pow(P(t,o.b-.18,o.b),2);if(k<=0||q>=1)return 0;const px=o.px||60;x.save();font(o.f||'sg',px);x.letterSpacing=(o.ls||0)+'px';x.textAlign=o.al||'left';x.textBaseline='alphabetic';const w=x.measureText(s).width;

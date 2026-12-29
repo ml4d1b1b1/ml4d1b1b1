@@ -24,7 +24,7 @@
 
 ## Pravila korišćenja Minecrafta
 Pročitao sam važeći engleski tekst [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines). Za tebe je bitno:
-- **Napomena je obavezna** na proizvodu, sajtu, opisima i svim pratećim materijalima. U videu je od 47. sekunde na vrhu i nalazi se u svim opisima.
+- **Napomena je obavezna** na proizvodu, sajtu, opisima i svim pratećim materijalima. Iz videa i sa naslovne je uklonjena na tvoj zahtjev, pa mora ostati u opisu svake objave i na sajtu.
 - **„Minecraft“ ne smije biti glavni dio imena.** CHILIFY NETWORK je u redu, „Minecraft CHILIFY“ ne bi bio.
 - **Gameplay se ne smije koristiti za reklamiranje brendova koji nisu vezani za Minecraft** bez pismenog odobrenja. Chilify.gg ima i CS2 i Rust servere, pa Minecraft kampanju drži odvojenu od njih.
 - **Na chilify.gg** 29. 12. 2026. nisam našao pomen Minecrafta ni napomenu. Dodaj i jedno i drugo prije objave.
