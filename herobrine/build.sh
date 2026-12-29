@@ -6,7 +6,7 @@ A="-c:a aac -b:a 320k -ar 48000 -movflags +faststart"
 NG="volume=${GAIN:-6.2}dB,aresample=192000,alimiter=limit=0.80:attack=4:release=90:level=disabled,aresample=48000"
 ffmpeg -y -loglevel error -i audio/miks_sirovo.wav -af "$NG" -c:a pcm_s24le frames/miks.wav
 [ -f frames/cap/blank.png ] || python3 -c "from PIL import Image;Image.new('RGBA',(1080,1920)).save('frames/cap/blank.png')"
-node titlovi.mjs frames/cap/caps.json frames/cap/list.txt
+node titlovi.mjs frames/cap/caps.json frames/cap/list.txt; node titlovi.mjs
 I="-y -loglevel error -f concat -i frames/a.txt"; ST="-f concat -safe 0 -i frames/cap/list.txt"
 FC="[1:v]format=rgba,fps=60[c];[0:v][c]overlay=0:0:format=auto:eof_action=pass,format=yuv420p[v]"
 ffmpeg $I -i frames/miks.wav -map 0:v -map 1:a $C $A -shortest $O/02_bez_naracije_BEZ_TITLOVA.mp4 &
