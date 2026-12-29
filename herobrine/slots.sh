@@ -6,4 +6,5 @@ d=$(python3 -c "print($3-$2)"); ffmpeg -y -loglevel error -ss ${5:-0} -t $d -i "
 python3 - "$n" "$2" "$3" "$(ls slots/_$n | wc -l)" <<'P'
 import json,sys;n,a,b,c=sys.argv[1:];j=json.load(open('slots/slots.json'));j[n]=dict(a=float(a),b=float(b),n=int(c));json.dump(j,open('slots/slots.json','w'),indent=1);print(j)
 P
-echo "Zatim: SEGS=$(python3 -c "import math;print(','.join(map(str,range(int($2),math.ceil($3)))))") node render.mjs && ./build.sh"
+[ "$(tr -d " \n" < sync.json)" = "{}" ] && X="SEGS=$(python3 -c "import math;print(','.join(map(str,range(int($2),math.ceil($3)))))") " || X=""
+echo "Zatim: ${X}node render.mjs && ./build.sh"

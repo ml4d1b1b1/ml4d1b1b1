@@ -15,4 +15,4 @@ if [ -f glas.wav ]; then
   ffmpeg -y -loglevel error -i audio/miks_sirovo.wav -i glas.wav -filter_complex "[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=75,loudnorm=I=-16:TP=-2,aresample=48000,apad,asplit[g][k];[0:a][k]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[m];[m][g]amix=inputs=2:normalize=0,alimiter=limit=0.84:level=disabled[o]" -map "[o]" -ar 48000 -c:a pcm_s24le -t $(ffprobe -v error -show_entries format=duration -of csv=p=0 audio/miks_sirovo.wav) frames/miks_glas.wav
   ffmpeg -y -loglevel error -i $O/01_FINAL_sa_titlovima_bez_naracije.mp4 -i frames/miks_glas.wav -map 0:v -map 1:a -c:v copy $A $O/00_FINAL_SA_GLASOM.mp4
 fi
-cp audio/0*.wav $O/audio/; cp frames/miks.wav $O/audio/05_miks_za_objavu.wav; cp frames/cover.png $O/04_naslovna.png
+cp audio/0*.wav $O/audio/; cp frames/miks.wav $O/audio/05_miks_za_objavu.wav; convert frames/cover.png -font /usr/share/fonts/opentype/inter/Inter-Medium.otf -pointsize 22 -fill "#C9D0D6" -gravity southwest -annotate +80+235 "NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY\nOR ASSOCIATED WITH MOJANG OR MICROSOFT." $O/04_naslovna.png
