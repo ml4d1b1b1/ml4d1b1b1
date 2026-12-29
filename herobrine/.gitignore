@@ -1,0 +1,7 @@
+node_modules/
+frames/
+audio/*.wav
+__pycache__/
+slots/*
+!slots/README.md
+!slots/slots.json
