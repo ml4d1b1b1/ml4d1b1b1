@@ -11,7 +11,7 @@
 
 **Figura iz magle** je originalan lik radnog imena „Svjedok“: visoki ogrtač od naslaganih ploča, bez ruku, sa uskim uspravnim očima. Nije Minecraft Steve i nije kopija postojećeg lika.
 
-**U videu nema** Minecraft tekstura, modela, zvukova, muzike, logotipa, snimaka igre, arhivskog screenshota ni Copelandovog snimka. Zato na ekranu do finalnog dijela stoji „Ilustracija“.
+**U videu nema** Minecraft tekstura, modela, zvukova, muzike, logotipa, snimaka igre, arhivskog screenshota ni Copelandovog snimka. Oznaka „Ilustracija“ je uklonjena iz videa na tvoj zahtjev; opis za YouTube i dalje navodi da je prikazani svijet ilustracija.
 
 ## Šta traži dozvolu ako želiš da ga ubaciš
 | Materijal | Koga pitati | Status |

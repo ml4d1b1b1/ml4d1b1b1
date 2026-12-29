@@ -3,7 +3,7 @@
 ## Instagram Reels
 Mojang ga godinama „uklanja“ iz patch notesa. A Herobrine nikada nije ni bio u igri. 👁️
 
-Na CHILIFY NETWORK uskoro stiže 5 modova:
+CHILIFY NETWORK je otvoren. Čeka te 5 modova:
 Survival · Skyblock · Oneblock · Lifesteal · Minigames
 
 🎮 IP: mc.chilify.gg
@@ -17,7 +17,7 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 #minecraft #herobrine #minecraftserver #minecraftbalkan #lifesteal #skyblock #chilifygg
 
 ## TikTok
-Uklanjali su ga godinama, a nikada nije postojao. 👁️ Mi smo pokušali isto… Uskoro 5 modova na mc.chilify.gg. Discord: discord.gg/chilifygg (nije zvaničan Minecraft proizvod)
+Uklanjali su ga godinama, a nikada nije postojao. 👁️ Mi smo pokušali isto… Server je otvoren: 5 modova na mc.chilify.gg. Discord: discord.gg/chilifygg (nije zvaničan Minecraft proizvod)
 
 #minecraft #herobrine #minecraftserver #minecraftbalkan #oneblock
 
@@ -27,7 +27,7 @@ Uklanjali su ga godinama, a nikada nije postojao. 👁️ Mi smo pokušali isto�
 **Opis:**
 Od anonimne objave iz 2010. do izgubljenog livestreama pronađenog 2024: prava priča iza Herobrinea. I jedan server koji ga, izgleda, nije uspio ukloniti.
 
-CHILIFY NETWORK, uskoro: Survival, Skyblock, Oneblock, Lifesteal, Minigames
+CHILIFY NETWORK je otvoren: Survival, Skyblock, Oneblock, Lifesteal, Minigames
 IP: mc.chilify.gg
 Discord: https://discord.gg/chilifygg
 Web: https://chilify.gg
@@ -48,4 +48,4 @@ Brend: #chilifygg #chilifynetwork
 
 ## Dvije napomene
 - Klikabilan link stavi u bio: linkovi iz opisa na TikToku, u Reelsima i Shortsima uglavnom nisu klikabilni.
-- Dok server nije otvoren, u komentarima jasno odgovaraj „uskoro“. IP je u videu, pa će ga dio ljudi odmah isprobati.
+- Objavi tek kada je server online i kada si sam ušao preko mc.chilify.gg. Video kaže da su serveri otvoreni.

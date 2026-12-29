@@ -102,12 +102,12 @@ def sfx():
     for i in range(12):
         t=5.1+i*.383
         if t<9.95:add(b,step(),t,.22,(-.25,.1)[i%2])
-    add(b,tick(1200),9.52,.25);add(b,tick(900),10.62,.5);add(b,sub(90,30,2,2),10.62,.6);add(b,whoosh(2.0,.93,90,2600),11.3,.55);add(b,sub(60,33,1.4,1.4),12.1,.35)
-    t=tv(.6);add(b,.25*np.sign(np.sin(2*np.pi*100*t))*np.exp(-t*9)*flt(np.ones(len(t)),4000),13.95,.30);add(b,slab(.8),13.95,.5);add(b,tick(1900),14.35,.35)
+    add(b,tick(900),10.62,.5);add(b,sub(90,30,2,2),10.62,.6);add(b,whoosh(2.0,.93,90,2600),11.3,.55);add(b,sub(60,33,1.4,1.4),12.1,.35)
+    t=tv(.6);add(b,.25*np.sign(np.sin(2*np.pi*100*t))*np.exp(-t*9)*flt(np.ones(len(t)),4000),13.95,.30);add(b,slab(.8),13.95,.5)
     add(b,whoosh(1.1,.6),16.9,.22)
     for t0,d,n in((17.95,.95,60),(19.05,.9,60),(20.55,.9,60)):
         for i in range(n):add(b,slab(R.uniform(1.1,2.2)),t0+d*i/n,.06*R.uniform(.5,1),-.8+1.6*i/n)
-    add(b,flt(nz(.85),[1800,6200],'band')*np.sin(np.pi*tv(.85)/.85)**.7,23.75,.13);add(b,stamp(),24.45,.5)
+    add(b,flt(nz(.85),[1800,6200],'band')*np.sin(np.pi*tv(.85)/.85)**.7,23.75,.13)
     add(b,whoosh(.75,.55,300,5200),26.32,.32)
     for i in range(30):add(b,tick(1700+R.uniform(-300,300)),27.7+i*.045,.045,R.uniform(-.5,.5))
     for i in range(18):add(b,tick(900+i*38),28.0+i*.075,.20,-.5+i/18);add(b,slab(1.4),28.0+i*.075,.08)
