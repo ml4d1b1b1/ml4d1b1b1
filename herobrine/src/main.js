@@ -111,7 +111,7 @@ const setOn=on=>{const h=k=>on.includes(k);forestV.forEach(v=>v.on=h('forest'));
 function shoot(n,t){const s=shots[n];G.time.value=t;G.scan.value=-1;s.set(t);dyn.done();setOn(s.on);const pt=Math.max(s.t0,t-1/60);fx.mb.value=.55;fx.seed.value=Math.floor(t*30)%97;fx.grain.value=['hook','t2010','scan'].includes(n)?.035:.014;draw({now:s.cam(t),prev:s.cam(pt),sh:s.sh,aoR:.9});}
 const shotAt=t=>Object.keys(shots).find(n=>t<shots[n].t1&&t>=shots[n].t0&&!(n==='doc'&&t>=27.2))||'cta';
 /* ================= GRAFIKA ================= */
-const M=72,WMK=[292,126,435,588];
+const M=72;
 function slot(n,t){const s=window.SLOTS[n];if(!s||t<s.a||t>=s.b||!s.imgs)return false;const im=s.imgs[Math.min(s.imgs.length-1,Math.floor((t-s.a)*60))];const k=Math.max(1080/im.width,1920/im.height);x.drawImage(im,540-im.width*k/2,960-im.height*k/2,im.width*k,im.height*k);return true;}
 const SEED='478868574082066804';
 // opis uz naraciju: narandžasta crta + dva reda
@@ -134,10 +134,11 @@ function gfx(t){const A={t};
    tx('CHILIFY NETWORK',M+40,520,{...A,a:53.3,f:'px',px:84,ns:1});tx('OTVORENO',M+896,518,{...A,a:53.4,f:'pm',px:62,c:K.te,al:'right',ns:1});
    ['SURVIVAL','SKYBLOCK','ONEBLOCK','LIFESTEAL','MINIGAMES'].forEach((s,i)=>{const a=53.5+i*.14;tx('+',M+42,600+i*66,{...A,a,f:'px',px:72,c:K.te,ns:1});tx(s,M+98,600+i*66,{...A,a,f:'pm',px:72,ns:1});});
    const z=55.45;if(t>z){const k2=out(P(t,z,z+.16));x.fillStyle=K.or;x.fillRect(M,928,936*k2,142);x.save();x.beginPath();x.rect(M,928,936*k2,142);x.clip();font('px',92);x.fillStyle=K.dk;x.textBaseline='middle';x.textAlign='center';x.fillText('FAILED TO REMOVE',540,968);x.fillText('HEROBRINE.',540,1032);x.restore();}else if(t>54.3){x.fillStyle=Math.floor(t*4)%2?K.or:'transparent';x.fillRect(M+42,960,30,52);}}}
- mark();
+ mark(t);
 }
-// stalni žig: plamen iz logotipa + ChilifyGG, gore desno, ispod dugmadi aplikacija a iznad sadržaja
-function mark(){const h=66,w=h*WMK[2]/WMK[3];x.save();font('sg',46);const tw=x.measureText('ChilifyGG').width,W0=w+tw+50,X=1080-M-W0;x.fillStyle='rgba(11,16,20,.62)';x.beginPath();x.roundRect(X,188,W0,84,14);x.fill();x.drawImage(lg,...WMK,X+16,197,w,h);x.textBaseline='middle';x.textAlign='left';x.fillStyle=K.wh;x.fillText('Chilify',X+w+30,232);const cw=x.measureText('Chilify').width;x.fillStyle=K.or;x.fillText('GG',X+w+30+cw,232);x.restore();}
+// stalni žig: cijeli PNG logo, gore desno; sklanja se dok je veliki logo na ekranu
+const LGS=document.createElement('canvas');LGS.width=300;LGS.height=393;{const c=LGS.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(lg,215,115,600,785,0,0,300,393);}
+function mark(t){const al=1-Math.max(S(t,36.35,36.7)*(1-S(t,39.75,40)),S(t,46.9,47.2)*(1-S(t,52.95,53.25)));if(al<=0)return;const h=164,w=h*600/785,X=1080-M+8-w,Y=130;x.save();x.globalAlpha=al;x.imageSmoothingQuality='high';x.shadowColor='rgba(6,9,12,.95)';for(const b of[18,7]){x.shadowBlur=b;x.drawImage(LGS,X,Y,w,h);}x.restore();}
 /* izgubljeni snimak: kadar unutar kadra, pa se otvara u današnjicu */
 const FR=[72,520,936,700];
 function tape(t){const grow=io(P(t,34.55,35.25)),shr=t<34.45?io(P(t,31.3,31.75)):1,k=shr*(1-grow),r=[lerp(0,FR[0],k),lerp(0,FR[1],k),lerp(1080,FR[2],k),lerp(1920,FR[3],k)];

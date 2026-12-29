@@ -19,7 +19,7 @@ Trajanje 59 s, 60 fps. Slika: `06_storyboard.jpg`. Vremena su planirana i pomjer
 | 46,8–53,0 | Okupi ekipu… | Petoro istraživača gleda svih pet ostrva. „SERVERI SU OTVORENI“, IP, Discord, website. | Kontakti se skupljaju na vrh |
 | 53,0–59,0 | A Herobrine?… | Changelog dodaje pet modova, uz oznaku „OTVORENO“. Magla se vraća. Srednji član ekipe je zamijenjen figurom, koja se okreće. „FAILED TO REMOVE HEROBRINE.“ | Kraj u istoj magli kao početak |
 
-**Žig ChilifyGG** je gore desno tokom cijelog videa. **Opisi uz naraciju:** 5,6 Nastanak legende · 14,6 Copelandov stream · 18,0 Obična slika iz igre · 27,6 Seed sa fotografije · 32,3 Izgubljeni livestream · po jedan red uz svaki mod.
+**CHILIFY logo** je gore desno. Sklanja se samo dok je veliki logo na sredini (36,5–40 i 47–53 s). **Opisi uz naraciju:** 5,6 Nastanak legende · 14,6 Copelandov stream · 18,0 Obična slika iz igre · 27,6 Seed sa fotografije · 32,3 Izgubljeni livestream · po jedan red uz svaki mod.
 
 **Ključni udari:** 0,62 · 1,62 · 2,52 · 3,72 (tišina) · 10,62 · 13,42 · 17,95 · 23,75 · 28,0 · 36,9 · 40,0 · 41,3 · 42,6 · 43,9 · 45,2 · 48,0 · 55,45 s.
 **IP je na ekranu** od 48,0 s do kraja (11 s), Discord od 50,6 s (8,4 s).
