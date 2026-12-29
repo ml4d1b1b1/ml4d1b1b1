@@ -7,7 +7,7 @@ Tvoj tekst. Jedina izmjena: „uskoro stiže“ je sada „te čeka“, jer vide
 | 0.30 | 4.70 | Zašto je Minecraft godinama uklanjao Herobrinea ako nikada nije ni postojao? |
 | 5.30 | 13.30 | Sve je počelo 2010. godine, kada je anonimni igrač tvrdio da je u singleplayeru ugledao Stevea sa potpuno bijelim očima. |
 | 13.95 | 20.55 | Ubrzo je streamer Copeland prikazao Herobrinea uživo, a zapravo je samo promijenio teksturu obične slike u Minecraftu. |
-| 21.10 | 26.10 | Mojang je 2011. počeo da dodaje "Removed Herobrine" u svoje patch notes. |
+| 21.10 | 26.10 | Mojang je 2011. počeo da dodaje „Removed Herobrine“ u svoje patch notes. |
 | 26.70 | 33.90 | Deset godina kasnije pronađen je seed originalne fotografije, a 2024. čak i izgubljeni livestream. |
 | 34.50 | 39.55 | Legenda je opstala do danas, a na CHILIFY.GG te čeka pet Minecraft game modeova. |
 | 40.00 | 46.50 | Survival, Skyblock, Oneblock, Lifesteal i Minigames. |
@@ -22,7 +22,7 @@ Sve je počelo 2010. godine, kada je anonimni igrač tvrdio da je u singleplayer
 
 Ubrzo je streamer Copeland prikazao Herobrinea uživo, a zapravo je samo promijenio teksturu obične slike u Minecraftu.
 
-Mojang je 2011. počeo da dodaje "Removed Herobrine" u svoje patch notes.
+Mojang je 2011. počeo da dodaje „Removed Herobrine“ u svoje patch notes.
 
 Deset godina kasnije pronađen je seed originalne fotografije, a 2024. čak i izgubljeni livestream.
 

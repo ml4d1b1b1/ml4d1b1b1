@@ -8,7 +8,7 @@ Provjereno na gotovim MP4 fajlovima.
 | Dekodiranje cijelog filma, obje verzije | bez greške |
 | Zamrznuti ili dupli kadrovi | 0 od 3540 |
 | Nagli skokovi slike | samo na planiranim rezovima i prelazima |
-| Bljeskovi | pojedinačne promjene svjetline na prelazima (30,2 · 31,3 · 34,5 · 40,0 s), ispod tri bljeska u sekundi |
+| Bljeskovi | nema; dvije nagle promjene svjetline na rezovima (31,3 i 40,0 s). Raniji treptaj na 30,2 s i skoro crn ekran na 31,3–31,9 s su ispravljeni |
 | Glasnoća | −15,3 LUFS, vrh −1,8 dBFS |
 | Redoslijed modova | Survival, Skyblock, Oneblock, Lifesteal, Minigames |
 | IP, Discord, website | mc.chilify.gg, discord.gg/chilifygg, chilify.gg |
