@@ -159,6 +159,10 @@ window.renderFrame=(T_,o={})=>{const t=clamp(WP.plan(T_),0,58.9999);x.setTransfo
 /* titlovi kao poseban sloj */
 export function capDraw(c){x.clearRect(0,0,1080,1920);x.textBaseline='alphabetic';x.textAlign='left';const parts=c.split('*');let px=62,w;do{font('sg',--px);w=parts.reduce((s,p)=>s+x.measureText(p).width,0);}while(w>860);let X=540-w/2;x.lineJoin='round';x.strokeStyle='rgba(8,11,14,.92)';x.lineWidth=16;let q=X;for(const p of parts){x.strokeText(p,q,1440);q+=x.measureText(p).width;}parts.forEach((p,i)=>{x.fillStyle=i%2?K.or:K.wh;x.fillText(p,X,1440);X+=x.measureText(p).width;});return w;}
 window.capDraw=capDraw;window.CAPS=captions().map(c=>({...c,a:WP.real(c.a),b:WP.real(c.b)}));
+// naslovne za profil: bitno je između y 420 i 1500, pa preživi isijecanje na 3:4 i 1:1
+window.thumb=n=>{const ig=n==='instagram';shoot(ig?'t2010':'hook',ig?12.4:3.3);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='contrast(1.12) saturate(1.25)';blit();x.filter='none';shade(0,1000,ig?.6:.8);shade(1920,1150,ig?.3:.8);
+ drawLogo(540,266,170);x.textAlign='left';let p=200;do{font('so',--p);x.letterSpacing='-5px';}while(x.measureText('HEROBRINE').width>948);x.letterSpacing='0px';tx('HEROBRINE',540,610,{t:9,f:'so',px:p,ls:-5,al:'center'});
+ const Y=1300,H=166;x.fillStyle=K.or;x.fillRect(66,Y,948,H);p=220;do{font('px',--p);}while(x.measureText('FAILED TO REMOVE').width>880);x.fillStyle=K.dk;x.textAlign='center';x.textBaseline='middle';x.fillText('FAILED TO REMOVE',540,Y+H/2+4);x.textAlign='left';};
 window.cover=()=>{shoot('hook',3.3);x.setTransform(1,0,0,1,0,0);blit();shade(0,900,.75);shade(1920,1150,.8);tag('MINECRAFT',M,262,{t:9,a:0,px:50});tx('FAILED TO',M,480,{t:9,f:'so',px:142,ls:-4});tx('REMOVE',M,622,{t:9,f:'so',px:142,ls:-4,c:K.or});tx('HEROBRINE',M,1490,{t:9,f:'so',px:146,ls:-5});tx('Prava priča iza legende',M+4,1570,{t:9,px:58,c:K.wh});drawLogo(930,215,150);};
 for(const s in window.SLOTS){const q=window.SLOTS[s];if(q.n){q.imgs=await Promise.all([...Array(q.n)].map(async(_,i)=>{const im=new Image();im.src=`slots/_${s}/${String(i+1).padStart(5,'0')}.jpg`;await im.decode();return im;}));}}
 window.ready=true;
